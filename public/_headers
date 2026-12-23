@@ -1,6 +1,10 @@
-# Cloudflare: response headers voor de statische bestanden (gelijk aan de API-responses in src/worker.js)
+# Cloudflare: response headers voor de statische bestanden (de API-responses krijgen hun headers in src/worker.js)
+# CSP: 'unsafe-inline' bij style-src is nodig voor de style-attributen (--bin, --i) die app.js zet; scripts mogen alleen van eigen domein.
+# Nieuwe externe bron in de frontend? Voeg die hier toe, anders blokkeert de browser hem.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self)
   Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.pdok.nl; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
