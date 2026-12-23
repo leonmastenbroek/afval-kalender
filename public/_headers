@@ -1,4 +1,4 @@
-# Cloudflare: response headers voor de statische bestanden (gelijk aan server.js)
+# Cloudflare: response headers voor de statische bestanden (gelijk aan de API-responses in src/worker.js)
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
