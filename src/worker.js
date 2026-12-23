@@ -8,6 +8,10 @@ const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "geolocation=(self)",
+  "Strict-Transport-Security": "max-age=31536000",
+  // De API geeft alleen JSON: niets laden en nergens insluiten
+  "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+  "X-Frame-Options": "DENY",
 };
 
 // Bewaartermijn in de Cloudflare-cache: langer dan CACHE_TTL_MS, zodat er bij een storing
