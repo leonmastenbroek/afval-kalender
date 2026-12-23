@@ -11,7 +11,6 @@
 [data-theme="moederdag"] { --deep: #7d3a5c; --accent: #bd6480; --dot: #e8648c; --sky-top: #d7e8ec; --sky-bottom: #fdeae8; }
 [data-theme="hemelvaart"] { --deep: #335469; --accent: #b87434; --dot: #e08a2e; --sky-top: #b9d8e8; --sky-bottom: #fde3b8; }
 [data-theme="pinksteren"] { --deep: #355c4a; --accent: #a8791f; --dot: #e0a010; --sky-top: #b9dcea; --sky-bottom: #f6f3da; }
-[data-theme="eid"] { --deep: #1f5a57; --accent: #a87b26; --dot: #d99a2b; --sky-top: #16294d; --sky-bottom: #5b6c8f; --cloud: .1; }
 [data-theme="vaderdag"] { --deep: #274c66; --accent: #5f8199; --dot: #2f5d7c; --sky-top: #c7dde8; --sky-bottom: #f2efe0; }
 [data-theme="dierendag"] { --deep: #6a4630; --accent: #a8763f; --dot: #c98a4b; --sky-top: #d3e3dc; --sky-bottom: #f8ecd2; }
 [data-theme="halloween"] { --deep: #3a2b50; --accent: #c4651c; --dot: #ef8a2c; --sky-top: #251c3f; --sky-bottom: #b1603f; --cloud: .1; }

@@ -40,18 +40,6 @@ function sintArrival(year) {
   return addDays(date, (6 - date.getDay() + 7) % 7);
 }
 
-// Islamitische datum volgens de Umm al-Qura-kalender. Plaatselijk kan het feest een dag eerder of later vallen.
-function islamicDate(date) {
-  try {
-    const format = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric" });
-    if (format.resolvedOptions().calendar !== "islamic-umalqura") return null;
-    const part = (type) => Number(format.formatToParts(date).find((p) => p.type === type).value);
-    return { month: part("month"), day: part("day") };
-  } catch {
-    return null;
-  }
-}
-
 /* ---------- Tekenhulpjes (straatbeeld: viewBox 1200 × 300; op een telefoon is alleen x ≈ 330–870 zichtbaar) ---------- */
 
 const HEART = "M0 4C-3-3-12-1-9 7-7 11-3 13 0 17 3 13 7 11 9 7 12-1 3-3 0 4Z";
@@ -149,12 +137,6 @@ const BADGES = {
    Vallen thema's samen, dan gaat de feestdag zelf vóór een aanloopperiode, en daarna de volgorde van deze lijst.
    Kleuren staan in themes.css onder [data-theme="…"]. */
 
-const EID = {
-  look: "eid",
-  sky: () => stars() + crescent(640, 52),
-  street: () => garland(11, (i) => lantern(pick(["#e2a83d", "#3f9c93", "#c9673f"], i), 0.95), "#e9d9a8"),
-};
-
 const THEMES = [
   {
     key: "oudnieuw", emoji: "🎆", paper: "#f3f1f0",
@@ -229,16 +211,6 @@ const THEMES = [
     street: () => flowerBed(["#fff", "#f7c62f", "#e0607a"]),
   },
   {
-    key: "suikerfeest", emoji: "🌙", paper: "#f4f2ea", ...EID,
-    active: (date) => { const d = islamicDate(date); return d?.month === 10 && d.day <= 3; },
-    greeting: () => "Eid Mubarak! Fijn Suikerfeest!",
-  },
-  {
-    key: "offerfeest", emoji: "🌙", paper: "#f4f2ea", ...EID,
-    active: (date) => { const d = islamicDate(date); return d?.month === 12 && d.day >= 10 && d.day <= 12; },
-    greeting: () => "Eid Mubarak! Fijn Offerfeest!",
-  },
-  {
     key: "vaderdag", emoji: "👔", paper: "#f1f3f0",
     period: (y) => [addDays(nthSunday(y, 6, 3), -2), nthSunday(y, 6, 3)], feast: (y) => [nthSunday(y, 6, 3), nthSunday(y, 6, 3)],
     greeting: (date, feast) => (feast ? "Fijne Vaderdag! Papa mag vandaag blijven zitten." : "Zondag is het Vaderdag"),
@@ -298,14 +270,13 @@ const DEFAULT_PAPER = themeEls.color.content;
 const forcedTheme = new URLSearchParams(location.search).get("thema");
 
 const inRange = (range, date) => {
-  if (!range) return false;
   // Een periode kan over de jaarwisseling lopen, dus kijk ook naar die van vorig jaar
   return [date.getFullYear(), date.getFullYear() - 1].some((year) => {
     const [from, to] = range(year);
     return date >= from && date <= to;
   });
 };
-const isFeast = (theme, date) => (theme.active ? theme.active(date) : inRange(theme.feast || theme.period, date));
+const isFeast = (theme, date) => inRange(theme.feast || theme.period, date);
 
 function themeFor(date) {
   return THEMES.find((theme) => isFeast(theme, date)) || THEMES.find((theme) => inRange(theme.period, date)) || null;
@@ -336,7 +307,7 @@ function applyTheme() {
   if (theme === activeTheme) return;
 
   activeTheme = theme;
-  if (theme) document.documentElement.dataset.theme = theme.look || theme.key;
+  if (theme) document.documentElement.dataset.theme = theme.key;
   else delete document.documentElement.dataset.theme;
   themeEls.color.content = theme?.paper || DEFAULT_PAPER;
   document.documentElement.style.setProperty("--paper", themeEls.color.content);
