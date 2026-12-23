@@ -216,11 +216,41 @@ h1 span { color: #80917f; }
 .powered-by { display: inline-flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 8px; color: #7d8379; font-size: 11px; font-weight: 500; text-decoration: none; transition: opacity .2s; }
 .powered-by:hover { opacity: .75; }
 .powered-by:focus-visible { outline: 2px solid #27285b; outline-offset: 3px; }
-.source-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; color: #6b7168; font-size: 11px; font-weight: 500; text-decoration: none; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; }
+.source-link { border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; color: #6b7168; font-size: 11px; font-weight: 500; text-decoration: none; }
 .source-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .source-link:focus-visible { outline: 2px solid #27285b; outline-offset: 3px; }
 .source-link svg { width: 14px; height: 14px; }
 .powered-by img { display: block; width: auto; height: 34px; }
+
+/* Privacy-uitleg */
+html:has(.privacy[open]) { overflow: hidden; }
+.privacy { width: min(560px, calc(100% - 28px)); max-height: min(760px, calc(100dvh - 28px)); padding: 0; overflow: hidden; border: 1px solid #eeece4; border-radius: 17px; background: var(--card); color: var(--ink); box-shadow: 0 24px 70px #21332f40; }
+.privacy[open] { display: flex; flex-direction: column; animation: card-arrive .3s ease-out both; }
+/* De kop met het kruisje blijft staan; alleen de tekst eronder scrolt */
+.privacy-head { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 24px 16px 14px 26px; border-bottom: 1px solid #eeece4; }
+.privacy-body { min-height: 0; padding: 4px 26px 26px; overflow-y: auto; overscroll-behavior: contain; outline: none; }
+.privacy-body:focus-visible { box-shadow: inset 0 0 0 2px #9db48f; }
+.privacy::backdrop { background: #21332f80; }
+.privacy h2 { margin: 7px 0 0; font: 700 24px/1.25 "Manrope", sans-serif; letter-spacing: -.7px; }
+.privacy h3 { margin: 22px 0 6px; font: 700 15px/1.35 "Manrope", sans-serif; }
+.privacy p:not(.card-eyebrow), .privacy li { font-size: 14px; line-height: 1.65; }
+.privacy h3 ~ p, .privacy-lead { margin: 0; color: #4d5b54; }
+.privacy ul { margin: 0; padding-left: 18px; color: #4d5b54; }
+.privacy li + li { margin-top: 5px; }
+.privacy ul + p { margin-top: 8px; }
+.privacy strong { color: var(--ink); }
+.privacy p.privacy-lead:not(.card-eyebrow) { margin-top: 12px; font-size: 15px; }
+.privacy .privacy-promises { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; padding: 0; list-style: none; }
+.privacy .privacy-promises li { margin: 0; padding: 5px 11px; border-radius: 99px; background: #e9f0e2; color: #3f5f41; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.privacy .primary-button { width: 100%; margin-top: 24px; justify-content: center; }
+.privacy .privacy-erase { margin-top: 12px; }
+.privacy p.privacy-erased:not(.card-eyebrow) { margin-top: 10px; color: #3f5f41; font-weight: 600; }
+.privacy .privacy-erased:empty { display: none; }
+.privacy-close { flex: none; margin-top: -8px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 12px; background: #f5f4ed; color: #5f6b62; cursor: pointer; }
+.privacy-close:hover { color: var(--ink); }
+.privacy-close svg { width: 20px; height: 20px; }
+.privacy button:focus-visible { outline: 2px solid #9db48f; outline-offset: 3px; }
 
 /* Laadstatus en reveal */
 body.is-loading .week-days, body.is-loading .bin-list, body.is-loading .upcoming { opacity: .45; transition: opacity .2s; }

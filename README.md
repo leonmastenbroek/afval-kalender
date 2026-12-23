@@ -17,11 +17,11 @@ Het gekozen adres en de opgehaalde kalender worden in de browser onthouden (loca
 
 ## Privacy
 
-**Wij houden geen gegevens over bezoekers bij, maar je adres komt wel tijdelijk langs onze server.** Er zijn geen accounts, geen database, geen cookies en geen trackers. Je gekozen adres, de kalender en wie er de volgende kliko ophaalt (Arthur of Annabel) worden blijvend alleen in je eigen browser opgeslagen (localStorage). Je wist ze door de websitegegevens van de app in je browser te verwijderen.
+**Wij houden geen gegevens over bezoekers bij, maar je adres komt wel tijdelijk langs onze server.** Er zijn geen accounts, geen database, geen cookies en geen trackers. Je gekozen adres, de kalender en wie er de volgende kliko ophaalt (Arthur of Annabel) worden blijvend alleen in je eigen browser opgeslagen (localStorage). Je wist ze met de knop "Wis mijn gegevens" onder "Jouw privacy" onderaan de app.
 
 Om de kalender op te halen is je adres wel even nodig. Dit gebeurt er dan mee, en dit blijft er tijdelijk bij Cloudflare (onze hosting) staan:
 
-- **Adres zoeken**: wat je typt, gaat rechtstreeks van je browser naar PDOK (Kadaster). Je locatie wordt alleen gebruikt als je daar toestemming voor geeft en gaat dan ook naar PDOK.
+- **Adres zoeken**: wat je typt, gaat rechtstreeks van je browser naar PDOK (Kadaster), dat daarbij ook je IP-adres ziet. Je locatie wordt alleen gebruikt als je daar toestemming voor geeft en gaat dan ook naar PDOK.
 - **Kalender ophalen**: je adres gaat via onze server bij Cloudflare naar de afvalbron van je gemeente (mijnafvalwijzer.nl, Burgerportaal of Reinis) en, als die niets vindt of niet bereikbaar is, naar binable.app.
 - **Tijdelijke cache**: de opgehaalde kalender blijft maximaal 7 dagen per adres in de cache van Cloudflare staan, zodat de app snel is en blijft werken als een bron uitvalt. Daar staat niet bij wie het adres heeft opgevraagd.
 - **Technische logs**: Cloudflare bewaart tijdelijk logs van verzoeken om storingen te kunnen oplossen. Daarin kunnen het opgevraagde adres en technische gegevens zoals je IP-adres staan.
