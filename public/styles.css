@@ -205,10 +205,10 @@ h1 span { color: #80917f; }
 .upcoming-week li.upcoming-none { display: block; color: #b0b3ab; }
 
 .footer { margin-top: 26px; text-align: center; }
-.powered-by { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px; border-radius: 12px; background: #27285b; color: #fffc; font-size: 11px; font-weight: 500; text-decoration: none; transition: background .2s; }
-.powered-by:hover { background: #34367a; }
+.powered-by { display: inline-flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 8px; color: #7d8379; font-size: 11px; font-weight: 500; text-decoration: none; transition: opacity .2s; }
+.powered-by:hover { opacity: .75; }
 .powered-by:focus-visible { outline: 2px solid #27285b; outline-offset: 3px; }
-.powered-by img { display: block; width: auto; height: 30px; }
+.powered-by img { display: block; width: auto; height: 34px; }
 
 /* Laadstatus en reveal */
 body.is-loading .week-days, body.is-loading .bin-list, body.is-loading .upcoming { opacity: .45; transition: opacity .2s; }
