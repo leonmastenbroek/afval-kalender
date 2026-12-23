@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="420" viewBox="0 0 320 420" role="img" aria-labelledby="dochter-title dochter-desc">
+<title id="dochter-title">Vrolijk blond meisje</title><desc id="dochter-desc">Vrijstaand vectorpersonage met blonde krullen, hartjestrui, rode rok en lichte maillot. Hoofd, ogen, armen, handen, benen en schoenen zijn afzonderlijk animeerbaar.</desc>
+<defs>
+<linearGradient id="dochter-hair" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="#f9e3ad"/><stop offset="1" stop-color="#d4aa6b"/></linearGradient>
+<linearGradient id="dochter-skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdfc5"/><stop offset="1" stop-color="#f4b998"/></linearGradient>
+<pattern id="dochter-hearts" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#f5ebd6"/><path d="M5 8 C1 4 5 1 8 4 C11 1 15 4 11 8 L8 11Z" fill="#a63746"/><path d="M15 17 C12 14 15 12 17 14 C19 12 22 14 19 17 L17 19Z" fill="#a63746"/></pattern>
+</defs><g id="dochter-character" stroke-linecap="round" stroke-linejoin="round">
+<g id="dochter-leg-left" data-pivot="133 281"><path d="M110 278 Q130 270 151 278 L148 337 Q131 343 113 337Z" fill="#e9e3dc" stroke="#a99c91" stroke-width="3"/><path d="M119 301 L122 331 M129 301 L131 332 M140 301 L140 331" stroke="#f9f4ed" stroke-width="3"/><g id="dochter-shin-left" data-pivot="131 335"><path d="M113 335 Q131 341 148 335 L144 378 Q127 384 113 377Z" fill="#e9e3dc" stroke="#a99c91" stroke-width="3"/><path d="M120 344 L120 371 M130 346 L129 373 M140 344 L138 371" stroke="#f9f4ed" stroke-width="3"/><g id="dochter-shoe-left" data-pivot="128 378"><path d="M113 376 Q129 382 143 376 Q148 385 147 397 Q145 404 136 404 L97 404 Q86 402 88 392 Q90 385 113 376Z" fill="#eee7df" stroke="#a99c91" stroke-width="3"/><path d="M89 395 Q116 401 146 395 M100 387 Q109 384 118 386" fill="none" stroke="#c8bab1" stroke-width="2.5"/></g></g></g>
+<g id="dochter-leg-right" data-pivot="183 281"><path d="M169 278 Q190 270 211 278 L207 337 Q189 343 172 337Z" fill="#e9e3dc" stroke="#a99c91" stroke-width="3"/><path d="M179 302 L180 331 M189 302 L190 332 M199 302 L199 331" stroke="#f9f4ed" stroke-width="3"/><g id="dochter-shin-right" data-pivot="190 335"><path d="M172 335 Q190 341 207 335 L207 377 Q190 384 175 378Z" fill="#e9e3dc" stroke="#a99c91" stroke-width="3"/><path d="M180 344 L182 371 M190 346 L191 373 M200 344 L200 371" stroke="#f9f4ed" stroke-width="3"/><g id="dochter-shoe-right" data-pivot="193 378"><path d="M175 376 Q190 382 207 376 Q228 385 231 392 Q234 402 223 404 L184 404 Q174 404 173 396Z" fill="#eee7df" stroke="#a99c91" stroke-width="3"/><path d="M174 395 Q203 401 231 395 M203 386 Q214 383 221 389" fill="none" stroke="#c8bab1" stroke-width="2.5"/></g></g></g>
+<g id="dochter-skirt" data-pivot="160 264"><path d="M113 251 Q161 244 206 251 Q220 282 236 309 Q226 319 211 318 Q200 328 182 321 Q160 330 144 322 Q125 328 110 319 Q94 323 83 309 Q100 282 113 251Z" fill="#a52b3c" stroke="#742333" stroke-width="3.2"/><path d="M128 258 Q119 286 111 314 Q128 321 138 314 Q135 285 146 259 M167 260 Q168 290 160 322 Q177 323 186 316 Q176 287 181 260 M197 257 Q206 287 216 315 L231 309 Q215 281 209 259" fill="#862433"/><path d="M119 264 Q110 287 101 306 M155 265 Q148 294 148 311 M189 266 Q194 286 200 307" fill="none" stroke="#c7525d" stroke-width="3"/></g>
+<path d="M135 152 L187 152 L187 181 Q162 199 134 181Z" fill="url(#dochter-skin)" stroke="#b47b60" stroke-width="2.5"/>
+<g id="dochter-arm-left" data-pivot="108 194">
+      <path d="M108 180 Q92 178 82 194 Q66 214 63 237 Q70 248 90 253 L105 226 L124 206Z" fill="url(#dochter-hearts)" stroke="#ad967e" stroke-width="3" />
+      <path d="M79 207 Q85 211 103 216" stroke="#dbcbb0" stroke-width="3" fill="none" />
+      <path d="M68 230 Q82 233 94 240" stroke="#ad967e" stroke-width="2.5" fill="none" />
+      <g id="dochter-forearm-left" data-pivot="78 242">
+        <path d="M64 233 Q78 238 92 244 Q87 261 78 279 L55 274 Q54 252 64 233Z" fill="url(#dochter-hearts)" stroke="#ad967e" stroke-width="3" />
+        <path d="M60 253 Q73 257 86 260" stroke="#dbcbb0" stroke-width="2.5" fill="none" />
+        <g id="dochter-hand-left" data-pivot="66 278">
+          <path d="M56 272 Q68 274 78 278 L75 289 Q78 300 70 304 L66 302 Q62 306 58 302 Q53 305 51 300 Q46 298 48 291 L53 280Z" fill="url(#dochter-skin)" stroke="#b47b60" stroke-width="2.2" />
+          <path d="M70 287 L66 295 M55 293 L54 298 M61 295 L60 301" stroke="#ce9478" stroke-width="1.7" fill="none" />
+          <path d="M54 271 L79 277 L76 286 L52 280Z" fill="#e7d8bd" stroke="#ad967e" stroke-width="2" />
+        </g>
+      </g>
+    </g>
+    <g id="dochter-arm-right" data-pivot="210 194">
+      <path d="M209 180 Q226 179 238 194 Q252 213 257 236 Q248 249 231 252 L216 227 L198 206Z" fill="url(#dochter-hearts)" stroke="#ad967e" stroke-width="3" />
+      <path d="M241 207 Q235 211 218 216" stroke="#dbcbb0" stroke-width="3" fill="none" />
+      <path d="M253 230 Q242 233 228 240" stroke="#ad967e" stroke-width="2.5" fill="none" />
+      <g id="dochter-forearm-right" data-pivot="243 242">
+        <path d="M256 233 Q242 237 230 244 Q233 261 242 279 L265 274 Q267 252 256 233Z" fill="url(#dochter-hearts)" stroke="#ad967e" stroke-width="3" />
+        <path d="M260 253 Q247 257 235 260" stroke="#dbcbb0" stroke-width="2.5" fill="none" />
+        <g id="dochter-hand-right" data-pivot="254 278">
+          <path d="M264 272 Q252 274 242 278 L245 289 Q242 300 250 304 L254 302 Q258 306 262 302 Q267 305 269 300 Q274 298 272 291 L267 280Z" fill="url(#dochter-skin)" stroke="#b47b60" stroke-width="2.2" />
+          <path d="M250 287 L254 295 M265 293 L266 298 M259 295 L260 301" stroke="#ce9478" stroke-width="1.7" fill="none" />
+          <path d="M266 271 L241 277 L244 286 L268 280Z" fill="#e7d8bd" stroke="#ad967e" stroke-width="2" />
+        </g>
+      </g>
+    </g>
+    
+<g id="dochter-body"><path d="M112 175 Q127 169 143 175 L161 185 L180 175 Q195 170 210 176 Q218 194 216 216 L218 253 Q220 266 208 270 Q160 279 112 270 Q101 267 102 253 L104 216 Q101 190 112 175Z" fill="url(#dochter-hearts)" stroke="#ad967e" stroke-width="3.2"/><path d="M112 253 Q160 265 218 253 L218 263 Q161 278 103 263Z" fill="#e8d9bf" stroke="#ad967e" stroke-width="2"/><path d="M137 169 Q146 180 160 183 Q150 202 134 201 Q118 198 122 184Z M185 169 Q176 180 160 183 Q170 202 186 201 Q202 198 198 184Z" fill="#fff1dc" stroke="#ad967e" stroke-width="2.3"/><path d="M113 205 L114 238 M208 205 L208 239" stroke="#fff6e6" stroke-width="3.5" fill="none"/></g>
+<g id="dochter-head" data-pivot="160 174">
+<!-- Ringlets and topknot behind face. -->
+<path d="M90 62 Q70 74 75 94 Q60 103 70 119 Q58 132 72 145 Q64 164 83 169 Q83 184 104 181 Q114 191 132 178 L192 177 Q209 189 225 180 Q245 184 247 169 Q264 162 251 147 Q263 132 250 121 Q261 105 247 94 Q249 75 232 63 Q225 27 161 25 Q110 24 90 62Z" fill="url(#dochter-hair)" stroke="#b48c56" stroke-width="2.8"/>
+<path d="M151 28 Q131 14 146 5 Q158 -2 174 7 Q186 18 174 33Z" fill="url(#dochter-hair)" stroke="#b48c56" stroke-width="2.7"/><path d="M153 24 Q143 14 154 10 Q166 5 172 16 Q175 23 166 27" fill="none" stroke="#fff0c8" stroke-width="3"/><path d="M149 27 Q161 23 175 29 L174 35 Q161 38 149 33Z" fill="#e6bd52" stroke="#b88e42" stroke-width="2"/>
+
+      <path d="M91 96 Q79 84 78 102 Q76 119 94 126 L102 119Z" fill="#f5bf9e" stroke="#bb876c" stroke-width="2.4" />
+      <path d="M229 96 Q242 84 243 102 Q245 119 226 126 L218 119Z" fill="#f5bf9e" stroke="#bb876c" stroke-width="2.4" />
+      <path d="M86 102 Q93 100 95 112 M235 102 Q228 100 226 112" stroke="#d9977c" stroke-width="2.8" fill="none" />
+      <path d="M90 73 Q91 35 159 32 Q225 35 230 75 L228 116 Q226 148 204 164 Q184 179 161 181 Q135 180 114 163 Q92 148 90 115Z" fill="url(#dochter-skin)" stroke="#af7f63" stroke-width="2.8" />
+      <path d="M103 112 Q113 103 126 109 Q139 115 132 126 Q117 132 105 124Z M188 109 Q203 103 216 112 Q221 126 207 130 Q194 133 187 125Z" fill="#edaa93" opacity=".65" />
+      <g id="dochter-brows" fill="none" stroke="#a78254" stroke-width="3.3">
+        <path d="M111 91 Q121 85 134 91" /><path d="M186 91 Q198 85 209 91" />
+      </g>
+      <g id="dochter-eyes">
+        <g id="dochter-eye-left" data-pivot="124 105">
+          <path d="M109 105 Q123 94 137 105 Q125 116 111 110Z" fill="#fff7e9" />
+          <ellipse cx="125" cy="105" rx="8" ry="8.5" fill="#6cabc7" />
+          <ellipse cx="125" cy="105" rx="5.1" ry="6.4" fill="#263a49" />
+          <circle cx="127.5" cy="102" r="2.3" fill="#fff" />
+          <path d="M109 105 Q122 94 137 105" fill="none" stroke="#71554c" stroke-width="2.7" />
+        </g>
+        <g id="dochter-eye-right" data-pivot="196 105">
+          <path d="M183 105 Q197 94 211 105 L209 110 Q195 116 183 105Z" fill="#fff7e9" />
+          <ellipse cx="196" cy="105" rx="8" ry="8.5" fill="#6cabc7" />
+          <ellipse cx="196" cy="105" rx="5.1" ry="6.4" fill="#263a49" />
+          <circle cx="198.5" cy="102" r="2.3" fill="#fff" />
+          <path d="M183 105 Q197 94 211 105" fill="none" stroke="#71554c" stroke-width="2.7" />
+        </g>
+      </g>
+      <path d="M158 109 Q153 116 154 120 Q159 124 165 120" fill="none" stroke="#cc9479" stroke-width="2.5" />
+      <path d="M134 137 Q159 143 185 135 Q183 151 173 158 Q160 165 147 158 Q137 151 134 137Z" fill="#824339" stroke="#9e6050" stroke-width="2.5" />
+      <path d="M138 139 Q160 143 181 137 L178 144 Q160 148 141 144Z" fill="#fff7e7" />
+      <path d="M147 155 Q160 149 173 155 Q161 163 151 159Z" fill="#df867f" />
+      <path d="M133 136 Q130 139 131 143 M186 135 Q189 138 188 142" fill="none" stroke="#d39478" stroke-width="2.3" />
+      
+      
+<g id="dochter-hair-shape"><path d="M88 109 Q78 96 81 74 Q80 47 108 34 Q132 20 162 34 Q186 23 210 42 Q236 58 239 83 Q241 98 230 116 Q223 105 222 91 Q216 83 211 74 Q199 59 190 55 Q176 78 145 80 Q126 83 107 77 Q105 95 98 110Z" fill="url(#dochter-hair)" stroke="#b48c56" stroke-width="2.7"/>
+<path d="M95 75 Q105 48 137 42 Q121 58 113 63 M127 67 Q153 64 175 40 Q173 55 155 66 M193 43 Q220 60 226 83" fill="none" stroke="#fff0c8" stroke-width="4"/>
+<path d="M95 91 Q73 105 87 117 Q97 123 99 111 Q108 125 94 134 Q77 142 90 152 Q101 160 107 148 Q117 165 104 174 Q88 180 82 164 Q68 163 71 149 Q59 136 75 125 Q61 109 77 99Z M228 88 Q250 100 237 116 Q228 123 225 111 Q216 126 230 135 Q246 143 233 152 Q222 159 216 148 Q207 165 220 174 Q236 181 242 164 Q257 162 252 149 Q265 136 248 125 Q263 109 246 99Z" fill="url(#dochter-hair)" stroke="#b48c56" stroke-width="2.7"/>
+<path d="M80 105 Q71 118 87 127 Q96 135 81 144 Q75 155 91 159 Q103 163 99 171 M241 105 Q251 118 236 127 Q226 135 242 144 Q248 155 232 159 Q220 164 224 171" fill="none" stroke="#fff0c8" stroke-width="3.5"/>
+<path d="M108 103 L104 100 M211 103 L215 100" fill="none" stroke="#71554c" stroke-width="1.7"/></g></g></g></svg>
