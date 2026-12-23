@@ -17,7 +17,7 @@ Het gekozen adres en de opgehaalde kalender worden in de browser onthouden (loca
 
 ## Privacy
 
-**Wij houden geen gegevens over bezoekers bij, maar je adres komt wel tijdelijk langs onze server.** Er zijn geen accounts, geen database, geen cookies en geen trackers. Je gekozen adres, de kalender en wie er de volgende kliko ophaalt (Arthur of Annabel) worden blijvend alleen in je eigen browser opgeslagen (localStorage). Je wist ze door de websitegegevens van de app in je browser te verwijderen.
+**Wij houden geen gegevens over bezoekers bij, maar je adres komt wel tijdelijk langs onze server.** Er zijn geen accounts, geen database, geen cookies en geen trackers. Je gekozen adres, de kalender en wie er de volgende kliko ophaalt (Arthur of Annabel) worden blijvend alleen in je eigen browser opgeslagen (localStorage). Je wist ze met de knop "Wis mijn gegevens" onder "Jouw privacy" onderaan de app.
 
 Om de kalender op te halen is je adres wel even nodig. Dit gebeurt er dan mee, en dit blijft er tijdelijk bij Cloudflare (onze hosting) staan:
 

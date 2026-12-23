@@ -201,6 +201,8 @@ const els = {
   privacyBody: document.getElementById("privacy-body"),
   privacyOpen: document.getElementById("privacy-open"),
   privacyClose: document.getElementById("privacy-close"),
+  privacyErase: document.getElementById("privacy-erase"),
+  privacyErased: document.getElementById("privacy-erased"),
   privacyOk: document.getElementById("privacy-ok"),
   weekToggle: document.querySelectorAll(".week-toggle button"),
 };
@@ -214,6 +216,7 @@ const state = {
   suggestTimer: 0,
   suggestController: null,
   requestId: 0,
+  eraseId: 0,
 };
 
 /* ---------- Datumhulpjes (lokale kalenderdagen, geen tijdzones) ---------- */
@@ -448,8 +451,10 @@ async function chooseSuggestion(index) {
   if (!item) return;
   els.input.value = item.weergavenaam;
   closeSuggestions();
+  const eraseId = state.eraseId;
   try {
     const address = await lookupById(item.id);
+    if (eraseId !== state.eraseId) return;
     if (!address) throw new Error("onvolledig adres");
     await selectAddress(address);
   } catch {
@@ -466,10 +471,13 @@ function locate({ silent = false } = {}) {
   }
   els.headerLocation.textContent = "Locatie bepalen…";
   setApiState("Locatie bepalen", "loading");
+  const eraseId = state.eraseId;
   navigator.geolocation.getCurrentPosition(
     async ({ coords }) => {
+      if (eraseId !== state.eraseId) return;
       try {
         const address = await reverseGeocode(coords.latitude.toFixed(6), coords.longitude.toFixed(6));
+        if (eraseId !== state.eraseId) return;
         if (!address) throw new Error("geen adres");
         els.input.value = address.label;
         if (coords.accuracy > 60) showNotice(`Je locatie is tot op ${Math.round(coords.accuracy)} m nauwkeurig. Klopt ${address.label} niet? Vul je adres dan zelf in.`);
@@ -962,6 +970,38 @@ function render() {
   renderUpcoming();
 }
 
+/* ---------- Gegevens wissen ---------- */
+
+// Wist alles wat de app in de browser bewaart en zet het scherm terug naar "geen adres". Bewust zonder herladen:
+// dan zou de app bij een eerder gegeven locatietoestemming het adres meteen weer opzoeken en bewaren.
+function eraseData() {
+  try {
+    [STORAGE_KEY, PICKUP_CACHE_KEY, COLLECTOR_KEY].forEach((key) => localStorage.removeItem(key));
+  } catch {
+    els.privacyErased.textContent = "Wissen is niet gelukt. Verwijder de gegevens van deze website in je browser.";
+    return;
+  }
+  // Lopende zoekopdrachten en verzoeken mogen het adres niet alsnog terugzetten
+  state.eraseId += 1;
+  state.requestId += 1;
+  clearTimeout(state.suggestTimer);
+  state.suggestController?.abort();
+  document.body.classList.remove("is-loading");
+  state.address = null;
+  state.pickups = [];
+  collectorTurn = 0;
+  els.input.value = "";
+  closeSuggestions();
+  showNotice("");
+  resetHeader();
+  els.addressLine.textContent = "—";
+  els.sourceNote.textContent = "";
+  // Een link met ?adres= zou het adres bij verversen terugbrengen
+  if (location.search) history.replaceState(null, "", location.pathname);
+  render();
+  els.privacyErased.textContent = "Klaar, alles op dit apparaat is gewist. Mag de app je locatie gebruiken? Dan zoekt hij bij een volgend bezoek weer een adres voor je op.";
+}
+
 /* ---------- Gebeurtenissen ---------- */
 
 els.input.addEventListener("input", queueSuggestions);
@@ -1002,8 +1042,10 @@ els.form.addEventListener("submit", async (event) => {
   if (!text) return els.input.focus();
   closeSuggestions();
   setApiState("Adres zoeken", "loading");
+  const eraseId = state.eraseId;
   try {
     const address = await searchAddress(text);
+    if (eraseId !== state.eraseId) return;
     if (!address) {
       resetHeader();
       showNotice("Dit adres is niet gevonden. Probeer ‘straat huisnummer, plaats’ of ‘postcode huisnummer’.");
@@ -1031,8 +1073,10 @@ els.locateInline.addEventListener("click", () => locate());
 els.privacyOpen.addEventListener("click", () => {
   els.privacy.showModal();
   els.privacyBody.scrollTop = 0;
+  els.privacyErased.textContent = "";
 });
 els.privacyClose.addEventListener("click", () => els.privacy.close());
+els.privacyErase.addEventListener("click", eraseData);
 els.privacyOk.addEventListener("click", () => els.privacy.close());
 els.privacy.addEventListener("click", (event) => {
   if (event.target !== els.privacy) return;
