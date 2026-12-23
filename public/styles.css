@@ -47,9 +47,14 @@ h1 span { color: #80917f; }
 .address-form { display: flex; gap: 10px; }
 .search-field { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
 .search-field > svg { position: absolute; left: 14px; width: 18px; height: 18px; color: #8c958c; pointer-events: none; }
-#address-input { width: 100%; height: 48px; padding: 0 14px 0 42px; border: 1px solid #e4e1d6; border-radius: 12px; background: #fbfaf5; color: var(--ink); font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
+#address-input { width: 100%; height: 48px; padding: 0 48px 0 42px; border: 1px solid #e4e1d6; border-radius: 12px; background: #fbfaf5; color: var(--ink); font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
 #address-input:focus { border-color: #9db48f; background: white; box-shadow: 0 0 0 4px #9db48f26; }
 #address-input::placeholder { color: #a3a79f; }
+.clear-button { position: absolute; right: 2px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; background: none; color: #7b857c; cursor: pointer; transition: color .2s; }
+.clear-button svg { width: 18px; height: 18px; }
+.clear-button:hover { color: var(--ink); }
+.clear-button:focus-visible { outline: 2px solid #9db48f; outline-offset: -4px; }
+#address-input:placeholder-shown + .clear-button { display: none; }
 .suggestions { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0; margin: 0; padding: 6px; list-style: none; border: 1px solid #e6e3d9; border-radius: 12px; background: white; box-shadow: 0 16px 40px #2a3a3320; }
 .suggestions li { padding: 10px 12px; border-radius: 8px; font-size: 14px; cursor: pointer; }
 .suggestions li:hover, .suggestions li.is-active { background: #f1f4ec; }
