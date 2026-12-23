@@ -7,9 +7,9 @@ Een Nederlandstalige, responsieve app die laat zien **welke kliko's er deze week
 - per container de eerstvolgende ophaaldag en het ritme (elke week, elke 2 weken …);
 - een vooruitblik op de zes weken daarna.
 
-Tik op een kliko in het straatbeeld: AJ de afvalman loopt het beeld in en rijdt de kliko weg. Een paar seconden later rolt de kliko terug.
+Tik op een kliko in het straatbeeld: Arthur of Annabel loopt het beeld in en rijdt de kliko weg. Ze doen dat om en om. Een paar seconden later rolt de kliko terug.
 
-Op je beginscherm zetten kan ook: kies op Android in Chrome **Toevoegen aan startscherm** (of **App installeren**), op iPhone/iPad in Safari **Deel → Zet op beginscherm**. De app krijgt dan het icoon met AJ in de kliko.
+Op je beginscherm zetten kan ook: kies op Android in Chrome **Toevoegen aan startscherm** (of **App installeren**), op iPhone/iPad in Safari **Deel → Zet op beginscherm**. De app krijgt dan het icoon met Arthur in de kliko.
 
 Het gekozen adres en de opgehaalde kalender worden in de browser onthouden (localStorage). Bij een volgend bezoek staat alles direct op het scherm; pas als de gegevens ouder zijn dan 6 uur vraagt de app ze opnieuw op. Als de server dan niet bereikbaar is, blijft de opgeslagen kalender zichtbaar. Een directe link kan ook: `https://<domein>/?adres=5081CV%2012`.
 
