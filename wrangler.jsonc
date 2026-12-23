@@ -1,6 +1,6 @@
 // Cloudflare Worker voor Kliko.
 // public/ wordt als static assets geserveerd; alleen /api/* en /healthz gaan langs src/worker.js.
-// Git-koppeling (Workers Builds): build command leeg laten, deploy command `npx wrangler deploy`.
+// Git-koppeling (Workers Builds): build command `npm run build`, deploy command `npx wrangler deploy`.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kliko",

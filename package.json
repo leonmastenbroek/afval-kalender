@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js",
     "dev": "wrangler dev",
+    "build": "npm run check",
     "deploy": "wrangler deploy",
-    "check": "node --check server.js && node --check lib/ophaaldata.js && node --check src/worker.js && node --check public/app.js"
+    "check": "node --check lib/ophaaldata.js && node --check src/worker.js && node --check functions/api/ophaaldata.js && node --check functions/healthz.js && node --check public/app.js"
   },
   "engines": {
     "node": ">=22"

@@ -1,6 +1,6 @@
-// Kliko — Cloudflare Worker.
+// Kliko — Cloudflare Worker (en gedeelde code voor de Pages Functions in functions/).
 // Statische bestanden (public/) serveert Cloudflare zelf; deze Worker draait alleen voor /api/* en /healthz
-// (zie run_worker_first in wrangler.jsonc). De ophaallogica is gedeeld met server.js.
+// (zie run_worker_first in wrangler.jsonc). De ophaallogica staat in lib/ophaaldata.js.
 
 import { CACHE_TTL_MS, configure, ophaaldata } from "../lib/ophaaldata.js";
 
@@ -49,11 +49,18 @@ function createStore(ctx) {
   };
 }
 
-function json(status, body, extra = {}) {
+export function json(status, body, extra = {}) {
   return new Response(JSON.stringify(body), {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SECURITY_HEADERS, ...extra },
   });
+}
+
+/** Gedeeld door de Worker en de Pages Function (functions/api/ophaaldata.js). */
+export async function handleOphaaldata(url, env, ctx) {
+  configure(env);
+  const { status, body } = await ophaaldata(url.searchParams, createStore(ctx));
+  return json(status, body);
 }
 
 export default {
@@ -64,11 +71,7 @@ export default {
       return new Response(null, { status: 405, headers: { Allow: "GET, HEAD", ...SECURITY_HEADERS } });
     }
     if (url.pathname === "/healthz") return json(200, { ok: true });
-    if (url.pathname === "/api/ophaaldata") {
-      configure(env);
-      const { status, body } = await ophaaldata(url.searchParams, createStore(ctx));
-      return json(status, body);
-    }
+    if (url.pathname === "/api/ophaaldata") return handleOphaaldata(url, env, ctx);
     // Overige paden: statische bestanden uit public/
     return env.ASSETS.fetch(request);
   },
