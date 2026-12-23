@@ -14,6 +14,20 @@ Op je beginscherm zetten kan ook: kies op Android in Chrome **Toevoegen aan star
 
 Het gekozen adres en de opgehaalde kalender worden in de browser onthouden (localStorage). Bij een volgend bezoek staat alles direct op het scherm; pas als de gegevens ouder zijn dan 6 uur vraagt de app ze opnieuw op. Als de server dan niet bereikbaar is, blijft de opgeslagen kalender zichtbaar. Een directe link kan ook: `https://<domein>/?adres=5081CV%2012`.
 
+## Privacy
+
+**Wij slaan zelf niets over je op.** Er zijn geen accounts, geen database, geen cookies en geen tracking of statistieken. Je gekozen adres, de kalender en wie er de volgende kliko ophaalt (Arthur of Annabel) worden alleen lokaal in je eigen browser opgeslagen (localStorage). Je wist ze door de websitegegevens van de app in je browser te verwijderen.
+
+Om de kalender op te halen is je adres wel even nodig. Dit gebeurt er dan mee, inclusief wat er tijdelijk bij Cloudflare (onze hosting) blijft staan:
+
+- **Adres zoeken**: wat je typt, gaat rechtstreeks van je browser naar PDOK (Kadaster). Je locatie wordt alleen gebruikt als je daar toestemming voor geeft en gaat dan ook naar PDOK.
+- **Kalender ophalen**: je adres gaat via onze server bij Cloudflare naar de afvalbron van je gemeente (mijnafvalwijzer.nl, Burgerportaal of Reinis) en, als die niets vindt of niet bereikbaar is, naar binable.app.
+- **Tijdelijke cache**: de opgehaalde kalender blijft maximaal 7 dagen per adres in de cache van Cloudflare staan, zodat de app snel is en blijft werken als een bron uitvalt. Daar staat niet bij wie het adres heeft opgevraagd.
+- **Technische logs**: Cloudflare bewaart tijdelijk logs van verzoeken om storingen te kunnen oplossen. Daarin kan het opgevraagde adres staan.
+- **Lettertypen**: die worden geladen van Google Fonts, dat daarbij je IP-adres ontvangt.
+
+De broncode is openbaar, dus je kunt dit zelf nakijken: [github.com/leonmastenbroek/afval-kalender](https://github.com/leonmastenbroek/afval-kalender).
+
 ## Databronnen
 
 - **Adressen**: [PDOK Locatieserver](https://www.pdok.nl) (gratis, zonder sleutel), rechtstreeks vanuit de browser: suggesties, adres opzoeken en locatie → adres.
