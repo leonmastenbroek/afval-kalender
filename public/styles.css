@@ -238,10 +238,15 @@ h1 span { color: var(--accent); }
 .powered-by img { display: block; width: auto; height: 34px; }
 
 /* Veelgestelde vragen */
-.faq { margin-top: 21px; padding: 25px 26px 26px; border: 1px solid #eeece4; border-radius: 15px; background: var(--card); }
-.faq .card-eyebrow { font-size: 9px; }
-.faq h2 { margin: 7px 0 0; font: 700 20px/1.25 "Manrope", sans-serif; letter-spacing: -.6px; }
-.faq-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 22px 28px; margin-top: 18px; }
+.faq { margin-top: 18px; border-radius: 15px; }
+.faq summary { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 44px; margin: 0 auto; padding: 0 12px; border-radius: 8px; color: var(--muted); cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); transition: transform .2s; }
+.faq[open] summary::after { margin-top: 3px; transform: rotate(225deg); }
+.faq summary:hover { color: var(--ink); }
+.faq summary:focus-visible { outline: 2px solid #9db48f; outline-offset: 2px; }
+.faq h2 { margin: 0; font: 600 13px/1.4 "DM Sans", sans-serif; }
+.faq-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 22px 28px; margin-top: 8px; padding: 22px 26px 24px; border: 1px solid #eeece4; border-radius: 15px; background: var(--card); }
 .faq h3 { margin: 0 0 5px; font: 700 15px/1.35 "Manrope", sans-serif; }
 .faq-list p { margin: 0; color: #4d5b54; font-size: 13px; line-height: 1.65; }
 
@@ -321,7 +326,7 @@ body.is-loading .week-days, body.is-loading .bin-list, body.is-loading .upcoming
   .today-tag { position: static; margin-left: auto; }
   .week-day.is-past:not(.is-today):not(.has-pickup) { display: none; }
   .bins-card, .upcoming-section { padding: 20px 16px 12px; }
-  .faq { padding: 20px 16px; }
+  .faq-list { padding: 20px 16px; }
   .bin-row { grid-template-columns: 40px minmax(0, 1fr); }
   .bin-when { grid-column: 2; text-align: left; }
   .guide { grid-column: 1 / -1; }
