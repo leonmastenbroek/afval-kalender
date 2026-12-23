@@ -23,6 +23,7 @@ There are no tests. Verify changes with `npm run check` and by calling the API o
 - API: `GET /api/ophaaldata?postcode=&huisnummer=&toevoeging=&gemeente=&straat=&plaats=` and `GET /healthz`.
 - `wrangler.jsonc` — Worker config (`vars.BINABLE_FALLBACK`); `BINABLE_API_KEY` is a secret (dashboard or `npx wrangler secret put BINABLE_API_KEY`). `public/_headers` — security headers for static files on Cloudflare (parsed by Cloudflare, not served).
 - `public/aj-afvalman.svg` (son Arthur, "AJ") and `public/dochter-personage.svg` (daughter Annabel) — cartoons of the user's children on the same rig: animatable groups `<prefix>-leg-left`, `<prefix>-arm-right`, … with `data-pivot`. Listed in `COLLECTORS` in `app.js`; they take turns (`takeTurn`, next one kept in localStorage `kliko-collector`). Clicking a `.curb-bin` (a `<button>`) runs `pickupBin`: the SVG is fetched once and inlined as `#arthur` / `#annabel` (`.collector`) in `.hero-art`, walks in (Web Animations API + CSS classes `is-walking` / `is-pulling`, matched with `[id$="-leg-left"]`; `collectorLayer` turns `data-pivot` into `transform-origin` in viewBox px), tilts the bin, both leave to the right, then the bin rolls back after ~2.6 s. `renderWeek` calls `cancelPickup()`. The padding on `.collector` keeps the outstretched hand inside the box: WebKit (Safari) clips a filtered element to its box, so do not remove it. Reduced motion: the bin just fades out and back.
+- Footer: "Powered by NetVelop" linking to `https://netvelop.nl`, with `public/netvelop-logo.webp` (colour logo, transparent, for light backgrounds). Data sources are deliberately not listed there.
 - App icon: `public/icon.svg` (AJ's head copied from `aj-afvalman.svg`, peeking out of a green kliko, content inside the 80 % maskable safe zone), rendered to `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (180) with headless Chrome. `manifest.webmanifest` + Apple meta tags in `index.html`. Re-render the PNGs after changing `icon.svg`.
 
 ## Data
@@ -37,6 +38,7 @@ There are no tests. Verify changes with `npm run check` and by calling the API o
 - Client cache (localStorage): `kliko-address` (chosen address; skips the geolocation prompt on later visits) and `kliko-pickups` (last API response for that address, reused for 6 h, shown immediately and as fallback when the API fails).
 - Duo bins (Burgerportaal types like `papier-pmd`, `rest-gfte`) are drawn as two-colour kliko's via `color2` in `wasteInfo`.
 - Waste type → name/colour/tip mapping is `WASTE_TYPES` in `app.js` (matched against type code + label).
+- Sorting guide ("Wat hoort erin?", `SORTING_GUIDE` + `sortingGuide` in `app.js`): static, national common denominator, shown as `<details>` per container; duo bins show both parts, types without an entry show nothing. Sources: VANG-HHA wel/niet-lijst gft (tea bags and coffee pads allowed since 2023), the national PMD list valid from 2026-01-01 (`vang-hha.nl/wel-lijsten`), Milieu Centraal, circulairmaterialenplan.nl (KCA). Put anything municipalities disagree on in `varies`, not in `yes`/`no`.
 
 ## Deploy
 

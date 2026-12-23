@@ -163,6 +163,24 @@ h1 span { color: #80917f; }
 .bin-relative { margin: 0 0 3px; font: 700 15px/1.2 "Manrope", sans-serif; color: var(--ink); }
 .bin-date { margin: 0; color: #969a91; font-size: 11px; }
 
+/* Scheidingswijzer per container */
+.guide { grid-column: 2 / -1; min-width: 0; margin-top: -8px; }
+.guide summary { width: fit-content; padding: 4px 0; color: #5d7a5f; font-size: 12px; font-weight: 700; cursor: pointer; }
+.guide summary:focus-visible { outline: 2px solid #9db48f; outline-offset: 3px; border-radius: 4px; }
+.guide h3 { margin: 14px 0 0; font: 700 13px/1.3 "Manrope", sans-serif; }
+.guide-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 8px; font-size: 12px; line-height: 1.45; }
+.guide-lists p { margin: 0 0 4px; font-weight: 700; }
+.guide-lists ul { margin: 0; padding: 0; list-style: none; }
+.guide-lists li { position: relative; padding: 2px 0 2px 17px; color: #4b5f53; }
+.guide-lists li::before { position: absolute; left: 0; font-weight: 700; }
+.guide-yes p, .guide-yes li::before { color: #4a7a3a; }
+.guide-no p, .guide-no li::before { color: #a8523f; }
+.guide-yes li::before { content: "✓"; content: "✓" / ""; }
+.guide-no li::before { content: "✕"; content: "✕" / ""; }
+.guide-varies { margin: 10px 0 4px; padding: 8px 11px; border-radius: 9px; background: #f5f4ed; color: #5f6b62; font-size: 12px; line-height: 1.5; }
+.guide-source { margin: 10px 0 8px; color: #858a81; font-size: 11px; line-height: 1.55; }
+.guide-source a { color: #5d7a5f; }
+
 .note-card { position: relative; overflow: hidden; padding: 25px 23px 20px; background: #354c43; color: #fffaf0; }
 .note-card::after { content: ""; position: absolute; width: 210px; height: 210px; right: -110px; top: -100px; border: 1px solid #fff2d21a; border-radius: 50%; box-shadow: 0 0 0 18px #fff2d20a, 0 0 0 38px #fff2d207; }
 .note-card .card-eyebrow { position: relative; z-index: 1; margin-top: 4px; color: #d5c9b2; font-size: 9px; }
@@ -186,8 +204,11 @@ h1 span { color: #80917f; }
 .upcoming-day { color: #969a91; font-size: 10px; white-space: nowrap; }
 .upcoming-week li.upcoming-none { display: block; color: #b0b3ab; }
 
-.footer { margin-top: 26px; color: #9a9e96; font-size: 11px; line-height: 1.6; text-align: center; }
-.footer a { color: #6f8170; }
+.footer { margin-top: 26px; text-align: center; }
+.powered-by { display: inline-flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 8px; color: #7d8379; font-size: 11px; font-weight: 500; text-decoration: none; transition: opacity .2s; }
+.powered-by:hover { opacity: .75; }
+.powered-by:focus-visible { outline: 2px solid #27285b; outline-offset: 3px; }
+.powered-by img { display: block; width: auto; height: 34px; }
 
 /* Laadstatus en reveal */
 body.is-loading .week-days, body.is-loading .bin-list, body.is-loading .upcoming { opacity: .45; transition: opacity .2s; }
@@ -234,6 +255,8 @@ body.is-loading .week-days, body.is-loading .bin-list, body.is-loading .upcoming
   .bins-card, .upcoming-section { padding: 20px 16px 12px; }
   .bin-row { grid-template-columns: 40px minmax(0, 1fr); }
   .bin-when { grid-column: 2; text-align: left; }
+  .guide { grid-column: 1 / -1; }
+  .guide summary { margin-left: 54px; }
   .upcoming { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .source-note { display: none; }
   .art-caption { left: 16px; }
