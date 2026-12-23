@@ -23,8 +23,9 @@
 }
 
 * { box-sizing: border-box; }
-/* Niet knijpzoomen: Safari op iOS negeert user-scalable=no, maar volgt touch-action wel. Scrollen blijft werken. */
-html, dialog { touch-action: pan-x pan-y; }
+/* Niet zoomen: Safari op iOS negeert user-scalable=no, maar volgt touch-action wel. Op elk element, want alleen op html
+   is in Safari niet overal genoeg. Scrollen blijft werken; app.js vangt knijpgebaren nog een keer af. */
+*, *::before, *::after { touch-action: pan-x pan-y; }
 body { margin: 0; background: var(--paper); color: var(--ink); }
 button, a, input { font: inherit; }
 a { color: inherit; }
