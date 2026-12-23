@@ -69,6 +69,7 @@ const els = {
   rangeLabel: document.getElementById("range-label"),
   form: document.getElementById("address-form"),
   input: document.getElementById("address-input"),
+  clearAddress: document.getElementById("clear-address"),
   suggestions: document.getElementById("suggestions"),
   hint: document.getElementById("address-hint"),
   notice: document.getElementById("notice"),
@@ -804,6 +805,12 @@ els.input.addEventListener("keydown", (event) => {
   }
 });
 els.input.addEventListener("blur", () => setTimeout(closeSuggestions, 150));
+// Alleen het veld leegmaken; het gekozen adres en de ophaaldagen blijven staan
+els.clearAddress.addEventListener("click", () => {
+  els.input.value = "";
+  queueSuggestions();
+  els.input.focus();
+});
 els.suggestions.addEventListener("mousedown", (event) => {
   const item = event.target.closest("li[data-index]");
   if (!item) return;
