@@ -452,13 +452,13 @@ function renderWeek() {
     els.heroTitle.textContent = `${isThisWeek ? "Deze week" : "Volgende week"}: ${joinNames(types.map((t) => t.info.name))}`;
   }
 
-  // Kliko's aan de stoeprand (klikbaar: AJ komt ze ophalen)
+  // Kliko's aan de stoeprand (klikbaar: Arthur en Annabel halen ze om en om op)
   cancelPickup();
   if (types.length) {
     els.curb.innerHTML = types
       .map((pickup, index) => {
         const done = pickup.day < now && !weekPickups.some((p) => p.info.key === pickup.info.key && p.day >= now);
-        return `<button type="button" class="curb-bin${done ? " is-done" : ""}" style="--i:${index}" data-name="${escapeHtml(pickup.info.name)}" aria-label="Laat AJ de ${escapeHtml(pickup.info.name)}-kliko ophalen">
+        return `<button type="button" class="curb-bin${done ? " is-done" : ""}" style="--i:${index}" data-name="${escapeHtml(pickup.info.name)}" aria-label="Laat Arthur of Annabel de ${escapeHtml(pickup.info.name)}-kliko ophalen">
           ${binSvg(pickup.info, { open: done })}
           <span class="curb-label">${escapeHtml(pickup.info.name)}</span>
         </button>`;
@@ -564,24 +564,55 @@ function renderUpcoming() {
   }).join("");
 }
 
-/* ---------- AJ de afvalman: haalt een aangeklikte kliko op ---------- */
+/* ---------- Arthur en Annabel: halen om en om een aangeklikte kliko op ---------- */
 
+const COLLECTORS = [
+  { id: "arthur", name: "Arthur", src: "aj-afvalman.svg" },
+  { id: "annabel", name: "Annabel", src: "dochter-personage.svg" },
+];
+const COLLECTOR_KEY = "kliko-collector";
 const pickupState = { busy: false, animations: [], timers: [], bin: null };
-let ajMarkup = null;
+const collectorMarkup = {};
+let collectorTurn = readCollectorTurn();
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-async function ajLayer() {
-  let layer = document.getElementById("aj");
+function readCollectorTurn() {
+  try {
+    return localStorage.getItem(COLLECTOR_KEY) === "annabel" ? 1 : 0;
+  } catch {
+    return 0;
+  }
+}
+
+// Geeft wie er aan de beurt is en onthoudt de volgende, ook voor een later bezoek.
+function takeTurn() {
+  const collector = COLLECTORS[collectorTurn];
+  collectorTurn = (collectorTurn + 1) % COLLECTORS.length;
+  try {
+    localStorage.setItem(COLLECTOR_KEY, COLLECTORS[collectorTurn].id);
+  } catch {
+    // Geen opslag beschikbaar: dan alleen om en om binnen dit bezoek.
+  }
+  return collector;
+}
+
+async function collectorLayer({ id, src }) {
+  let layer = document.getElementById(id);
   if (layer) return layer;
-  ajMarkup ??= fetch("aj-afvalman.svg").then((r) => (r.ok ? r.text() : Promise.reject(new Error("svg"))));
-  const markup = await ajMarkup;
-  layer = document.getElementById("aj");
+  collectorMarkup[id] ??= fetch(src).then((r) => (r.ok ? r.text() : Promise.reject(new Error("svg"))));
+  const markup = await collectorMarkup[id];
+  layer = document.getElementById(id);
   if (layer) return layer;
   layer = document.createElement("div");
-  layer.id = "aj";
-  layer.className = "aj";
+  layer.id = id;
+  layer.className = "collector";
   layer.setAttribute("aria-hidden", "true");
   layer.innerHTML = markup;
+  // Draaipunten staan per personage in de SVG (viewBox-pixels)
+  layer.querySelectorAll("[data-pivot]").forEach((part) => {
+    const [x, y] = part.dataset.pivot.split(" ");
+    part.style.transformOrigin = `${x}px ${y}px`;
+  });
   els.curb.parentElement.append(layer);
   return layer;
 }
@@ -599,8 +630,7 @@ function cancelPickup() {
   pickupState.timers.forEach(clearTimeout);
   pickupState.animations = [];
   pickupState.timers = [];
-  const layer = document.getElementById("aj");
-  if (layer) layer.className = "aj";
+  document.querySelectorAll(".collector").forEach((layer) => { layer.className = "collector"; });
   if (pickupState.bin) pickupState.bin.classList.remove("is-away", "is-taken");
   pickupState.bin = null;
   pickupState.busy = false;
@@ -611,7 +641,8 @@ async function pickupBin(bin) {
   pickupState.busy = true;
   pickupState.bin = bin;
   const previousCaption = els.caption.textContent;
-  els.caption.textContent = `AJ HAALT DE ${bin.dataset.name.toUpperCase()} OP!`;
+  const collector = takeTurn();
+  els.caption.textContent = `${collector.name.toUpperCase()} HAALT DE ${bin.dataset.name.toUpperCase()} OP!`;
 
   try {
     if (reducedMotion.matches) {
@@ -620,13 +651,13 @@ async function pickupBin(bin) {
       return;
     }
 
-    const layer = await ajLayer();
+    const layer = await collectorLayer(collector);
     if (pickupState.bin !== bin) return;
     const art = layer.parentElement.getBoundingClientRect();
     const binBox = bin.querySelector("svg").getBoundingClientRect();
     const binLeft = binBox.left - art.left;
 
-    // AJ is een stuk groter dan de kliko; zijn rechterhand (≈ 95% van de breedte) pakt de linkerrand.
+    // Het kind is een stuk groter dan de kliko; de rechterhand (≈ 95% van de breedte) pakt de linkerrand.
     const height = binBox.height * 1.75;
     const width = height * (320 / 420);
     layer.style.height = `${height}px`;
@@ -638,25 +669,25 @@ async function pickupBin(bin) {
     const walkIn = Math.min(2600, Math.max(900, (target - start) / speed));
 
     bin.style.animation = "none";
-    layer.className = "aj is-visible is-walking";
+    layer.className = "collector is-visible is-walking";
     await play(layer, [{ transform: `translateX(${start}px)` }, { transform: `translateX(${target}px)` }], { duration: walkIn, easing: "linear" });
 
     // Stilstaan, kliko pakken en kantelen
-    layer.className = "aj is-visible is-pulling";
+    layer.className = "collector is-visible is-pulling";
     bin.classList.add("is-taken");
     await wait(350);
     await play(bin, [{ transform: "none" }, { transform: "rotate(-13deg)" }], { duration: 300, easing: "ease-out" });
     await wait(150);
 
     // Samen het beeld uit
-    layer.className = "aj is-visible is-walking is-pulling";
+    layer.className = "collector is-visible is-walking is-pulling";
     const distance = art.width - target + 20;
     const walkOut = Math.min(4000, Math.max(1100, distance / speed));
     await Promise.all([
       play(layer, [{ transform: `translateX(${target}px)` }, { transform: `translateX(${target + distance}px)` }], { duration: walkOut, easing: "ease-in" }),
       play(bin, [{ transform: "rotate(-13deg)" }, { transform: `translateX(${distance}px) rotate(-13deg)` }], { duration: walkOut, easing: "ease-in" }),
     ]);
-    layer.className = "aj";
+    layer.className = "collector";
     els.caption.textContent = "OPGEHAALD! DE KLIKO KOMT ZO TERUG";
     await wait(2600);
 
