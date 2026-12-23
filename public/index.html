@@ -4,8 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f3eb">
-    <meta name="description" content="Zie in één oogopslag welke kliko's er deze week aan de straat moeten.">
-    <title>Kliko — wat gaat er deze week aan de straat?</title>
+    <meta name="description" content="Zie direct welke kliko deze week aan de straat moet. Vul je postcode en huisnummer in voor de ophaaldagen van gft, papier, pmd en restafval.">
+    <title>Afvalkalender: welke kliko deze week aan de straat?</title>
+    <link rel="canonical" href="https://afval.netvelop.nl/">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:site_name" content="Kliko">
+    <meta property="og:title" content="Afvalkalender: welke kliko deze week aan de straat?">
+    <meta property="og:description" content="Zie direct welke kliko deze week aan de straat moet. Vul je postcode en huisnummer in voor de ophaaldagen van gft, papier, pmd en restafval.">
+    <meta property="og:url" content="https://afval.netvelop.nl/">
+    <meta property="og:image" content="https://afval.netvelop.nl/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Een straat met vier kliko's aan de stoeprand">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://afval.netvelop.nl/#website", "url": "https://afval.netvelop.nl/", "name": "Kliko", "alternateName": "Kliko afvalkalender", "inLanguage": "nl-NL", "publisher": {"@id": "https://netvelop.nl/#organization"}}, {"@type": "WebApplication", "@id": "https://afval.netvelop.nl/#app", "url": "https://afval.netvelop.nl/", "name": "Kliko", "description": "Zie direct welke kliko deze week aan de straat moet. Vul je postcode en huisnummer in voor de ophaaldagen van gft, papier, pmd en restafval.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "browserRequirements": "JavaScript", "inLanguage": "nl-NL", "isAccessibleForFree": true, "image": "https://afval.netvelop.nl/og-image.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "areaServed": {"@type": "Country", "name": "Nederland"}, "publisher": {"@id": "https://netvelop.nl/#organization"}}, {"@type": "Organization", "@id": "https://netvelop.nl/#organization", "name": "NetVelop Software Development", "url": "https://netvelop.nl/"}]}</script>
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,9 +28,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Kliko">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="themes.css">
   </head>
@@ -41,7 +54,7 @@
       <section class="intro">
         <p class="eyebrow"><span id="week-label">WEEK --</span><span class="eyebrow-line"></span><span id="range-label">--</span></p>
         <h1>Welke kliko gaat<br><span>er deze week aan de straat?</span></h1>
-        <p class="intro-copy">Vul je adres in of deel je locatie. Je ziet direct welke containers deze week worden geleegd, en wat er daarna komt.</p>
+        <p class="intro-copy">De afvalkalender voor jouw adres. Vul je postcode en huisnummer in of deel je locatie, en zie direct welke containers deze week worden geleegd.</p>
         <p class="theme-greeting" id="theme-greeting" hidden></p>
       </section>
 
@@ -143,8 +156,38 @@
         <div class="upcoming" id="upcoming"><p class="empty-copy">Nog geen gegevens.</p></div>
       </section>
 
+      <details class="faq">
+        <summary><h2>Veelgestelde vragen over je kliko</h2></summary>
+        <div class="faq-list">
+          <div>
+            <h3>Welke kliko moet er vandaag aan de straat?</h3>
+            <p>Dat verschilt per adres. Vul bovenaan je postcode en huisnummer in, dan zie je meteen welke kliko vandaag, morgen of later deze week wordt geleegd.</p>
+          </div>
+          <div>
+            <h3>Hoe laat moet de kliko buiten staan?</h3>
+            <p>Meestal vóór 7.30 uur op de ophaaldag. De avond van tevoren mag vaak ook. Je gemeente bepaalt de precieze tijden.</p>
+          </div>
+          <div>
+            <h3>Welke kleur kliko is voor welk afval?</h3>
+            <p>Vaak is groen voor gft, blauw voor papier, oranje voor pmd en grijs of zwart voor restafval. Dit is niet overal gelijk, dus kijk ook op de sticker.</p>
+          </div>
+          <div>
+            <h3>Wordt mijn afval ook op feestdagen opgehaald?</h3>
+            <p>Rond feestdagen zoals Kerst en Nieuwjaar komt de vuilniswagen soms op een andere dag. Je ziet hier de ophaaldagen zoals je afvalinzamelaar ze doorgeeft.</p>
+          </div>
+          <div>
+            <h3>Mijn kliko is niet geleegd. Wat nu?</h3>
+            <p>Kijk eerst of het de juiste dag en de juiste kliko was. Klopt dat, meld het dan bij je gemeente of afvalinzamelaar.</p>
+          </div>
+          <div>
+            <h3>Werkt deze afvalkalender in mijn gemeente?</h3>
+            <p>Hij werkt in veel gemeenten, zoals Tilburg, Hilvarenbeek, Nissewaard en Voorne aan Zee. Vul je adres in om het te proberen. Het is gratis en zonder account.</p>
+          </div>
+        </div>
+      </details>
+
       <footer class="footer">
-        <a class="powered-by" href="https://netvelop.nl" target="_blank" rel="noopener"><span>Powered by</span><img src="netvelop-logo.webp" width="590" height="160" alt="NetVelop Software Development"></a>
+        <a class="powered-by" href="https://netvelop.nl" target="_blank" rel="noopener"><span>Powered by</span><img src="netvelop-logo.webp" width="295" height="80" loading="lazy" alt="NetVelop Software Development"></a>
         <div class="footer-links">
           <button class="source-link" id="privacy-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 2.8 3.4v4.1c0 3.2 2.1 5.7 5.2 7 3.1-1.3 5.2-3.8 5.2-7V3.4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m5.7 7.9 1.7 1.7 3-3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Jouw privacy</button>
           <a class="source-link" href="https://github.com/leonmastenbroek/afval-kalender" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Broncode op GitHub</a>
@@ -189,7 +232,7 @@
           <li><strong>De ophaaldagen van een adres</strong>, maximaal 7 dagen. Zo werkt de app snel, ook als er ergens een storing is. Er staat niet bij wie het adres heeft opgezocht.</li>
           <li><strong>Een technisch logboek</strong> om storingen op te lossen. Daarin kunnen het adres en je IP-adres staan. Dat wordt na een tijdje vanzelf gewist.</li>
         </ul>
-        <p>Dit staat bij Cloudflare, het bedrijf waar deze website draait. De letters op deze pagina komen van Google, dat daardoor ook je IP-adres ziet, maar niet je adres.</p>
+        <p>Dit staat bij Cloudflare, het bedrijf waar deze website draait.</p>
 
         <button class="primary-button" id="privacy-ok" type="button">Duidelijk</button>
       </div>
