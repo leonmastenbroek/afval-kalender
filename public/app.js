@@ -9,16 +9,16 @@ const REFRESH_MS = 60 * 60 * 1000;
 const UPCOMING_WEEKS = 6;
 
 const WASTE_TYPES = [
-  { key: "gft", match: /gft|groente|fruit/, name: "GFT", long: "Groente-, fruit- en tuinafval", color: "#5f8f4e", tip: "Schillen, etensresten, bladeren en gras. Geen plastic zakjes; composteerbare mogen alleen als je gemeente dat toestaat." },
-  { key: "pmd", match: /pmd|plastic|pbd|pd\b|drankkarton/, name: "PMD", long: "Plastic, metaal en drankkartons", color: "#e08a2e", tip: "Spoel verpakkingen niet om; leeg is genoeg. Druk flessen en pakken niet plat, dan sorteren machines ze beter." },
-  { key: "papier", match: /papier|karton|opk/, name: "Papier", long: "Papier en karton", color: "#3f6fa8", tip: "Vouw dozen plat en houd het papier droog. Pizzadozen met vet horen bij het restafval." },
-  { key: "restafval", match: /rest/, name: "Restafval", long: "Restafval", color: "#555b5e", tip: "Wat je niet kunt scheiden. Glas, textiel en klein chemisch afval breng je apart weg." },
-  { key: "glas", match: /glas/, name: "Glas", long: "Glas", color: "#3f8f8a", tip: "Alleen potten en flessen. Drinkglazen en ovenschalen horen bij het restafval." },
-  { key: "textiel", match: /textiel|kleding/, name: "Textiel", long: "Textiel en kleding", color: "#8b65a0", tip: "Schoon en droog, in een dichte zak. Schoenen per paar aan elkaar." },
-  { key: "kerstbomen", match: /kerstbo/, name: "Kerstboom", long: "Kerstbomen", color: "#2f6b45", tree: true, tip: "Haal alle versiering, de piek en de pot eraf voordat je de boom aan de straat legt." },
-  { key: "snoeiafval", match: /snoei|takken|tuinafval|grof tuin/, name: "Snoeiafval", long: "Snoei- en tuinafval", color: "#8a6d3b", tip: "Bundel takken in bossen van maximaal 1,5 meter lang." },
-  { key: "grofvuil", match: /grof/, name: "Grofvuil", long: "Grofvuil", color: "#7d7466", tip: "Grofvuil wordt meestal alleen op afspraak opgehaald." },
-  { key: "kca", match: /kca|chemisch|klein gevaarlijk/, name: "Chemisch", long: "Klein chemisch afval", color: "#b5524a", tip: "Lever chemisch afval nooit los af; geef het mee aan de chemokar of breng het naar de milieustraat." },
+  { key: "gft", match: /gft|groente|fruit/, name: "GFT", long: "Groente-, fruit- en tuinafval", color: "#5f8f4e" },
+  { key: "pmd", match: /pmd|plastic|pbd|pd\b|drankkarton/, name: "PMD", long: "Plastic, metaal en drankkartons", color: "#e08a2e" },
+  { key: "papier", match: /papier|karton|opk/, name: "Papier", long: "Papier en karton", color: "#3f6fa8" },
+  { key: "restafval", match: /rest/, name: "Restafval", long: "Restafval", color: "#555b5e" },
+  { key: "glas", match: /glas/, name: "Glas", long: "Glas", color: "#3f8f8a" },
+  { key: "textiel", match: /textiel|kleding/, name: "Textiel", long: "Textiel en kleding", color: "#8b65a0" },
+  { key: "kerstbomen", match: /kerstbo/, name: "Kerstboom", long: "Kerstbomen", color: "#2f6b45", tree: true },
+  { key: "snoeiafval", match: /snoei|takken|tuinafval|grof tuin/, name: "Snoeiafval", long: "Snoei- en tuinafval", color: "#8a6d3b" },
+  { key: "grofvuil", match: /grof/, name: "Grofvuil", long: "Grofvuil", color: "#7d7466" },
+  { key: "kca", match: /kca|chemisch|klein gevaarlijk/, name: "Chemisch", long: "Klein chemisch afval", color: "#b5524a" },
 ];
 
 // Scheidingswijzer: de gemene deler van de landelijke wel/niet-lijsten (GFT: VANG-HHA, PMD: Verpact/VNG vanaf
@@ -61,6 +61,115 @@ const SORTING_GUIDE = {
   },
 };
 
+// Wisselende tips in het blok "Eerstvolgende", per soort (sleutel uit WASTE_TYPES). `months` beperkt een tip tot
+// die maanden (1-12). Houd ze kort (max. ± 130 tekens) en in lijn met SORTING_GUIDE.
+const TIPS = {
+  gft: [
+    { text: "Schillen, etensresten, bladeren en gras: het mag er allemaal in. Ook gekookte restjes, vlees, vis en botjes." },
+    { text: "Leg een oude krant onder in de bak. Dan blijft er minder plakken en is hij makkelijker schoon te houden." },
+    { text: "Laat de gft-bak elke ronde legen, ook als hij nog niet vol is. Dat scheelt stank." },
+    { text: "Wissel natte etensresten af met een laagje bladeren of gras. Zo blijft de inhoud droger." },
+    { text: "Theezakjes, koffiepads en koffiefilters mogen bij het gft. Koffiecups niet." },
+    { text: "Geen plastic zakjes bij het gft. Composteerbare zakjes mogen alleen als je gemeente dat toestaat." },
+    { text: "Maak de bak schoon met water en een borstel. Gebruik geen chloor: dat verstoort het composteren." },
+    { text: "Zand, stenen en grind horen niet bij het gft. Klop de aarde van je onkruid voordat je het weggooit." },
+    { text: "Warm weer? Zet de gft-bak in de schaduw en verpak vis- en vleesresten in een velletje krant tegen maden.", months: [5, 6, 7, 8, 9] },
+    { text: "Veel blad in de tuin? Laat een deel onder de struiken liggen: egels en insecten overwinteren erin.", months: [10, 11] },
+    { text: "Vorst op komst? Een krant onder in de bak helpt tegen vastvriezen. Gebruik geen zout of antivries.", months: [12, 1, 2] },
+  ],
+  pmd: [
+    { text: "Spoel verpakkingen niet om; leeg is genoeg." },
+    { text: "Druk flessen en pakken niet plat, dan sorteren machines ze beter." },
+    { text: "Stop verpakkingen niet in elkaar. Losse verpakkingen zijn beter te sorteren." },
+    { text: "Zit er statiegeld op je flesje of blikje? Lever het in, dan krijg je je geld terug." },
+    { text: "Sinds 2026 mogen koffiecups van plastic en aluminium bij het pmd." },
+    { text: "Lege spuitbussen uit het huishouden, zoals deodorant en slagroom, mogen sinds 2026 bij het pmd." },
+    { text: "Speelgoed en ander hard plastic is geen verpakking en hoort dus niet bij het pmd." },
+    { text: "Piepschuim lijkt een pmd-verpakking, maar hoort bij het restafval." },
+    { text: "Trek het deksel helemaal los van het bakje. Verschillende materialen zijn dan beter te scheiden." },
+    { text: "Composteerbaar plastic hoort niet bij het pmd: het is ander materiaal dan gewoon plastic." },
+  ],
+  papier: [
+    { text: "Vouw dozen plat, dan past er veel meer in de bak." },
+    { text: "Houd het papier droog en het deksel dicht. Nat papier is slechter te recyclen." },
+    { text: "Pizzadozen met vet of etensresten horen bij het restafval." },
+    { text: "Een nietje, een paperclip of het venster van een envelop is geen probleem: dat mag mee." },
+    { text: "Twijfel je over glanzend papier? Doe de scheurtest: scheurt het niet, dan hoort het niet bij het papier." },
+    { text: "Drinkpakken lijken van karton, maar horen niet bij het papier: er zit een laagje plastic in." },
+    { text: "Tissues en keukenpapier horen niet bij het oud papier, ook niet als ze schoon zijn." },
+    { text: "Eierdozen en wc-rolletjes mogen gewoon bij het oud papier." },
+    { text: "Haal plastic folie om tijdschriften en piepschuim uit dozen voordat je ze weggooit." },
+    { text: "Cadeaupapier mag bij het papier, behalve met glitter of een metallic laagje. Dat hoort bij het restafval.", months: [11, 12, 1] },
+  ],
+  restafval: [
+    { text: "Alleen wat je niet kunt scheiden hoort hier. Hoe beter je scheidt, hoe leger deze bak." },
+    { text: "Batterijen horen nooit bij het restafval: ze kunnen brand veroorzaken. Lever ze in bij de supermarkt." },
+    { text: "Kapotte apparaten horen hier niet, ook kleine niet. Lever ze in bij een winkel of de milieustraat." },
+    { text: "Glazen potten en flessen gaan naar de glasbak. Drinkglazen en ovenschalen horen wél hier." },
+    { text: "Kapotte kleding hoort in de textielbak. Alleen nat of vies textiel gaat bij het restafval." },
+    { text: "Pak scherven goed in voordat je ze weggooit, dan snijdt niemand zich eraan." },
+    { text: "Giet frituurvet niet door de gootsteen. Lever het in een dichte fles in bij een inzamelpunt." },
+    { text: "Doe restafval in een dichte zak. Dat scheelt stank en zwerfvuil bij het legen." },
+    { text: "Vuurwerkresten horen bij het restafval, niet bij het papier. Maak ze eerst goed nat.", months: [12, 1] },
+  ],
+  glas: [
+    { text: "Alleen potten en flessen. Drinkglazen en ovenschalen horen bij het restafval." },
+    { text: "Potten hoef je niet om te spoelen. Leeg is genoeg." },
+    { text: "Glas is steeds opnieuw te recyclen, dus elke pot telt mee." },
+    { text: "Spiegels en ruiten zijn ander glas. Breng ze naar de milieustraat." },
+    { text: "Zit er statiegeld op de fles? Breng hem terug naar de winkel." },
+  ],
+  textiel: [
+    { text: "Lever textiel schoon en droog in, in een dichte zak." },
+    { text: "Bind schoenen per paar aan elkaar, dan raken ze elkaar niet kwijt." },
+    { text: "Ook kapotte of versleten kleding mag mee: die kan nog worden gerecycled." },
+    { text: "Nat textiel gaat schimmelen en bederft de rest van de zak. Laat het eerst drogen." },
+    { text: "Nog goed genoeg om te dragen? Ruil het, geef het weg of breng het naar de kringloop." },
+  ],
+  kerstbomen: [
+    { text: "Haal alle versiering, de piek en de pot eraf voordat je de boom aan de straat legt." },
+    { text: "Vergeet de lampjes niet. Kapotte kerstverlichting is elektrisch afval en hoort niet bij de boom." },
+    { text: "Heeft je boom nog kluit? Misschien overleeft hij in de tuin en gaat hij volgend jaar weer mee." },
+    { text: "Leg de boom zo neer dat de stoep vrij blijft voor rolstoelen en kinderwagens." },
+    { text: "Een boom met kunstsneeuw wordt niet overal meegenomen. Kijk op de site van je gemeente." },
+  ],
+  snoeiafval: [
+    { text: "Bundel takken in bossen van maximaal 1,5 meter lang." },
+    { text: "Bind takken samen met touw van natuurlijk materiaal, niet met ijzerdraad of plastic." },
+    { text: "Leg snoeiafval zo neer dat de stoep vrij blijft." },
+    { text: "Maak van een deel van je takken een stapel in de tuin: een schuilplek voor egels en insecten." },
+    { text: "Ga je een heg snoeien? Kijk eerst of er vogels in broeden.", months: [3, 4, 5, 6, 7] },
+  ],
+  grofvuil: [
+    { text: "Grofvuil wordt meestal alleen op afspraak opgehaald." },
+    { text: "Nog bruikbaar? De kringloop komt grote spullen vaak gratis ophalen." },
+    { text: "Koop je een nieuw apparaat? De winkel moet je oude, vergelijkbare apparaat gratis terugnemen." },
+    { text: "Zet grofvuil pas buiten op de afgesproken dag en houd de stoep vrij." },
+  ],
+  kca: [
+    { text: "Zet chemisch afval nooit los aan de straat. Geef het mee aan de chemokar of breng het naar de milieustraat." },
+    { text: "Laat chemisch afval in de originele verpakking. Dan is duidelijk wat erin zit." },
+    { text: "Spoel verfresten en verdunner nooit door de gootsteen of het toilet." },
+    { text: "Batterijen en lampen kun je ook in veel supermarkten en bouwmarkten inleveren." },
+    { text: "Medicijnen over? Die kun je meestal inleveren bij de apotheek." },
+  ],
+};
+const DUO_TIPS = [
+  { text: "Houd beide vakken van je duobak gescheiden: ze worden apart verwerkt." },
+  { text: "Is één vak vol? Stop het niet bij het andere vak, maar bewaar het voor de volgende keer." },
+];
+const GENERAL_TIPS = [
+  { text: "Zet je kliko de avond van tevoren of vóór 7:30 uur aan de weg, met de handgreep naar de straat." },
+  { text: "Zorg dat het deksel dicht kan. Een overvolle kliko wordt soms niet geleegd." },
+  { text: "Laat wat ruimte tussen de kliko's, dan kan de vuilniswagen ze makkelijker pakken." },
+  { text: "Zet je kliko niet voor een lantaarnpaal of tussen geparkeerde auto's." },
+  { text: "Haal je kliko na het legen snel weer binnen. Dan blijft de stoep vrij voor iedereen." },
+  { text: "Twijfel je waar iets hoort? Zoek het op in de Afvalscheidingswijzer." },
+  { text: "Harde wind voorspeld? Zet je kliko pas 's ochtends buiten, uit de wind.", months: [10, 11, 12, 1, 2, 3] },
+  { text: "Rond de feestdagen verschuiven ophaaldagen soms. Kijk hier nog even voordat je de kliko buiten zet.", months: [12] },
+];
+const TIP_MS = 10 * 1000;
+
 const els = {
   headerLocation: document.getElementById("header-location"),
   locateButton: document.getElementById("locate-button"),
@@ -83,6 +192,8 @@ const els = {
   binList: document.getElementById("bin-list"),
   nextTitle: document.getElementById("next-title"),
   nextCopy: document.getElementById("next-copy"),
+  tipBlock: document.getElementById("tip-block"),
+  nextLabel: document.getElementById("next-label"),
   nextTip: document.getElementById("next-tip"),
   upcoming: document.getElementById("upcoming"),
   sourceNote: document.getElementById("source-note"),
@@ -173,13 +284,12 @@ function wasteInfo(pickup) {
         long: `Duobak: ${found.map((f) => f.long.toLowerCase()).join(" en ")}`,
         color: found[0].color,
         color2: found[1].color,
-        tip: `Duobak: houd beide vakken gescheiden. ${found[0].tip}`,
       };
     }
   }
   const haystack = `${pickup.type} ${pickup.label}`.toLowerCase();
   const found = WASTE_TYPES.find((type) => type.match.test(haystack));
-  return found || { key: pickup.type, name: pickup.label, long: pickup.label, color: "#8c928a", tip: "Kijk op de site van je gemeente wat hierbij hoort." };
+  return found || { key: pickup.type, name: pickup.label, long: pickup.label, color: "#8c928a" };
 }
 
 // Een duobak (sleutel "papier+pmd") krijgt de lijsten van beide vakken; onbekende soorten krijgen niets.
@@ -587,12 +697,14 @@ function renderNext() {
   const now = today();
   const next = state.pickups.find((p) => p.day >= now);
   if (!next) {
+    startTips([]);
     els.nextTitle.textContent = "—";
     els.nextCopy.textContent = state.address ? "Er zijn geen komende ophaaldagen bekend voor dit adres." : "Kies een adres en we vertellen je wat je straks aan de straat zet.";
     return;
   }
   const sameDay = state.pickups.filter((p) => p.date === next.date);
-  const names = joinNames(uniqueByType(sameDay).map((p) => p.info.name));
+  const types = uniqueByType(sameDay);
+  const names = joinNames(types.map((p) => p.info.name));
   const diff = daysBetween(now, next.day);
   els.nextTitle.textContent = `${capitalize(relativeDay(next.day))}: ${names}`;
   els.nextCopy.textContent = diff === 0
@@ -600,7 +712,68 @@ function renderNext() {
     : diff === 1
       ? `Zet vanavond ${names} aan de straat, dan ben je morgenvroeg op tijd.`
       : `Op ${fmtLong.format(next.day)} wordt ${names} opgehaald.`;
-  els.nextTip.textContent = next.info.tip;
+  startTips(types.map((p) => p.info));
+}
+
+/* ---------- Wisselende tips ---------- */
+
+const canHover = window.matchMedia("(hover: hover)");
+const tipState = { key: null, tips: [], index: 0, timer: 0, fade: 0 };
+
+function shuffle(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+// Tips voor de bakken van de eerstvolgende ophaaldag, met na elke drie een algemene tip. Seizoenstips gaan voorop.
+function buildTips(infos, month) {
+  const inSeason = (tip) => !tip.months || tip.months.includes(month);
+  const pick = (tips, label) => tips.filter(inSeason).map((tip) => ({ ...tip, label }));
+  const keys = [...new Set(infos.flatMap((info) => info.key.split("+")))].filter((key) => Object.hasOwn(TIPS, key));
+  const specific = keys.flatMap((key) => pick(TIPS[key], WASTE_TYPES.find((type) => type.key === key).name));
+  if (infos.some((info) => info.color2)) specific.push(...pick(DUO_TIPS, "Duobak"));
+  const seasonFirst = (tips) => shuffle(tips).sort((a, b) => Boolean(b.months) - Boolean(a.months));
+  const general = seasonFirst(pick(GENERAL_TIPS, ""));
+  if (!specific.length) return general;
+  const tips = [];
+  seasonFirst(specific).forEach((tip, index) => {
+    tips.push(tip);
+    if (index % 3 === 2 && general.length) tips.push(general.shift());
+  });
+  return [...tips, ...general];
+}
+
+function showTip() {
+  const tip = tipState.tips[tipState.index];
+  els.nextLabel.textContent = tip.label ? `TIP · ${tip.label.toUpperCase()}` : "TIP";
+  els.nextTip.textContent = tip.text;
+  els.tipBlock.classList.remove("is-changing");
+}
+
+function nextTip() {
+  // Niet wisselen als niemand kijkt of als de muis op de tip staat. Alleen met een echte muis: op een
+  // touchscreen blijft :hover na een tik hangen en zou de tip stil blijven staan.
+  if (document.hidden || (canHover.matches && els.tipBlock.matches(":hover"))) return;
+  tipState.index = (tipState.index + 1) % tipState.tips.length;
+  els.tipBlock.classList.add("is-changing");
+  clearTimeout(tipState.fade);
+  tipState.fade = setTimeout(showTip, 250);
+}
+
+// Wordt bij elke render aangeroepen; begint alleen opnieuw als de bakken of de maand veranderen
+function startTips(infos) {
+  const month = today().getMonth() + 1;
+  const key = `${month}:${infos.map((info) => info.key).join(",")}`;
+  if (key === tipState.key) return;
+  clearInterval(tipState.timer);
+  clearTimeout(tipState.fade);
+  Object.assign(tipState, { key, tips: buildTips(infos, month), index: 0 });
+  showTip();
+  tipState.timer = setInterval(nextTip, TIP_MS);
 }
 
 function renderUpcoming() {

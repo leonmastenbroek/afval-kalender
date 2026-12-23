@@ -6,6 +6,7 @@ Een Nederlandstalige, responsieve app die laat zien **welke kliko's er deze week
 - de zeven dagen van deze of volgende week met per dag de containers;
 - per container de eerstvolgende ophaaldag en het ritme (elke week, elke 2 weken …);
 - per container een kleine scheidingswijzer (“Wat hoort erin?”) met wat er wel en niet in mag en wat per gemeente verschilt;
+- elke 10 seconden een andere tip, passend bij de bakken van de eerstvolgende ophaaldag en het seizoen;
 - een vooruitblik op de zes weken daarna.
 
 Tik op een kliko in het straatbeeld: Arthur of Annabel loopt het beeld in en rijdt de kliko weg. Ze doen dat om en om. Een paar seconden later rolt de kliko terug.
