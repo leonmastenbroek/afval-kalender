@@ -197,6 +197,11 @@ const els = {
   nextTip: document.getElementById("next-tip"),
   upcoming: document.getElementById("upcoming"),
   sourceNote: document.getElementById("source-note"),
+  privacy: document.getElementById("privacy"),
+  privacyBody: document.getElementById("privacy-body"),
+  privacyOpen: document.getElementById("privacy-open"),
+  privacyClose: document.getElementById("privacy-close"),
+  privacyOk: document.getElementById("privacy-ok"),
   weekToggle: document.querySelectorAll(".week-toggle button"),
 };
 
@@ -1021,6 +1026,20 @@ els.hint.addEventListener("click", (event) => {
 
 els.locateButton.addEventListener("click", () => locate());
 els.locateInline.addEventListener("click", () => locate());
+
+// Privacy-uitleg: sluiten met de knoppen, Escape (standaard bij <dialog>) of een klik ernaast
+els.privacyOpen.addEventListener("click", () => {
+  els.privacy.showModal();
+  els.privacyBody.scrollTop = 0;
+});
+els.privacyClose.addEventListener("click", () => els.privacy.close());
+els.privacyOk.addEventListener("click", () => els.privacy.close());
+els.privacy.addEventListener("click", (event) => {
+  if (event.target !== els.privacy) return;
+  const box = els.privacy.getBoundingClientRect();
+  const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+  if (!inside) els.privacy.close();
+});
 
 els.weekToggle.forEach((button) => {
   button.addEventListener("click", () => {
