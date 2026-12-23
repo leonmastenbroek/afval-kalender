@@ -1,0 +1,46 @@
+/* Feestdagthema's. themes.js zet data-theme op <html>; de standaardkleuren staan in :root in styles.css.
+   --deep: knoppen en de donkere kaart (lichte tekst erop) · --accent: tweede regel van de titel · --dot: punt in het logo */
+[data-theme="kerst"] { --deep: #7c2527; --accent: #4f7a5e; --dot: #c8302f; --sky-top: #bfd3df; --sky-bottom: #eef2f0; }
+[data-theme="oudnieuw"] { --deep: #2b2b55; --accent: #7a6bb5; --dot: #e0a32e; --sky-top: #14183a; --sky-bottom: #4a4378; --cloud: .1; }
+[data-theme="valentijn"] { --deep: #8a2b45; --accent: #c4607a; --dot: #d9486a; --sky-top: #f6cfd4; --sky-bottom: #fdeee6; }
+[data-theme="carnaval"] { --deep: #24613a; --accent: #c4503a; --dot: #e0a010; --sky-top: #cfe5ea; --sky-bottom: #fbf0cf; }
+[data-theme="pasen"] { --deep: #3f5c31; --accent: #a17c1c; --dot: #e0a010; --sky-top: #cbe6ec; --sky-bottom: #fbf4d3; }
+[data-theme="koningsdag"] { --deep: #8c3f06; --accent: #cf6a12; --dot: #f28a1c; --sky-top: #cfe3ee; --sky-bottom: #fdeacb; }
+[data-theme="dodenherdenking"] { --deep: #3c4247; --accent: #7d8288; --dot: #7d8288; --sky-top: #c9ced0; --sky-bottom: #e8e6de; }
+[data-theme="bevrijdingsdag"] { --deep: #1e4785; --accent: #b0404b; --dot: #ad1d2b; --sky-top: #c3dcee; --sky-bottom: #f5f2e4; }
+[data-theme="moederdag"] { --deep: #7d3a5c; --accent: #bd6480; --dot: #e8648c; --sky-top: #d7e8ec; --sky-bottom: #fdeae8; }
+[data-theme="hemelvaart"] { --deep: #335469; --accent: #b87434; --dot: #e08a2e; --sky-top: #b9d8e8; --sky-bottom: #fde3b8; }
+[data-theme="pinksteren"] { --deep: #355c4a; --accent: #a8791f; --dot: #e0a010; --sky-top: #b9dcea; --sky-bottom: #f6f3da; }
+[data-theme="vaderdag"] { --deep: #274c66; --accent: #5f8199; --dot: #2f5d7c; --sky-top: #c7dde8; --sky-bottom: #f2efe0; }
+[data-theme="dierendag"] { --deep: #6a4630; --accent: #a8763f; --dot: #c98a4b; --sky-top: #d3e3dc; --sky-bottom: #f8ecd2; }
+[data-theme="halloween"] { --deep: #3a2b50; --accent: #c4651c; --dot: #ef8a2c; --sky-top: #251c3f; --sky-bottom: #b1603f; --cloud: .1; }
+[data-theme="sintmaarten"] { --deep: #2c3d63; --accent: #c06f1e; --dot: #ef8a2c; --sky-top: #18264a; --sky-bottom: #57618a; --cloud: .1; }
+[data-theme="sinterklaas"] { --deep: #7f1f2b; --accent: #a8791f; --dot: #b8232f; --sky-top: #2a3658; --sky-bottom: #a98a8e; --cloud: .15; }
+
+.theme-greeting { display: flex; width: fit-content; align-items: center; gap: 8px; margin: 16px 0 0; padding: 7px 14px; border-radius: 18px; background: color-mix(in srgb, var(--deep) 11%, var(--card)); color: var(--deep); font-size: 13px; font-weight: 700; line-height: 1.4; }
+.theme-greeting[hidden] { display: none; }
+
+/* Dwarrelende versiering: achter de kliko's, vóór de straat */
+.theme-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.particle { position: absolute; top: -16px; width: 8px; height: 8px; animation: particle-fall 9s linear infinite; }
+.particle::before { content: ""; display: block; width: 100%; height: 100%; background: currentColor; transform: scale(var(--scale)); }
+.is-snow::before { border-radius: 50%; opacity: .95; }
+.is-confetti { height: 5px; }
+.is-petal::before { border-radius: 80% 0; }
+.is-pepernoot::before { border-radius: 46% 54% 50% 50%; box-shadow: inset -1.5px -1.5px 0 #0002; }
+.is-heart { top: auto; bottom: -20px; width: 15px; animation-name: particle-rise; }
+.is-heart::before { display: none; }
+.is-heart svg { display: block; width: 100%; transform: scale(var(--scale)); }
+
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.5s); }
+.firework { opacity: .9; animation: firework 3.2s ease-out infinite; animation-delay: calc(var(--i, 0) * -.7s); }
+.floaty { animation: floaty 5s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * -1.3s); }
+
+@keyframes particle-fall { from { transform: none; } 50% { transform: translate(14px, 150px) rotate(200deg); } to { transform: translate(-6px, 300px) rotate(400deg); } }
+@keyframes particle-rise { from { transform: none; opacity: 0; } 15% { opacity: .9; } 50% { transform: translate(12px, -150px); } to { transform: translate(-8px, -300px); opacity: 0; } }
+@keyframes twinkle { 50% { opacity: .35; } }
+@keyframes firework { from { transform: scale(.1); opacity: 0; } 15% { opacity: 1; } 55% { transform: scale(1); opacity: 1; } to { transform: scale(1.12); opacity: 0; } }
+@keyframes floaty { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+
+/* styles.css zet alle animaties uit; stilhangende vlokken bovenin zijn dan alleen rommel */
+@media (prefers-reduced-motion: reduce) { .theme-particles { display: none; } }

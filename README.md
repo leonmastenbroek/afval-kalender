@@ -11,6 +11,8 @@ Een Nederlandstalige, responsieve app die laat zien **welke kliko's er deze week
 
 Tik op een kliko in het straatbeeld: Arthur of Annabel loopt het beeld in en rijdt de kliko weg. Ze doen dat om en om. Een paar seconden later rolt de kliko terug.
 
+Rond feestdagen krijgt de app vanzelf een thema, met andere kleuren, een versierd straatbeeld, een groet en vaak een hoedje op de kliko's: Oud en Nieuw, Valentijnsdag, carnaval, Pasen, Koningsdag, Dodenherdenking (ingetogen), Bevrijdingsdag, Moederdag, Hemelvaart, Pinksteren, Vaderdag, Dierendag, Halloween, Sint-Maarten, Sinterklaas en Kerst. Een thema bekijken buiten het seizoen kan met `?thema=kerst` achter het adres (de namen staan in `public/themes.js`), en `?thema=geen` zet het uit.
+
 Op je beginscherm zetten kan ook: kies op Android in Chrome **Toevoegen aan startscherm** (of **App installeren**), op iPhone/iPad in Safari **Deel → Zet op beginscherm**. De app krijgt dan het icoon met Arthur in de kliko.
 
 Het gekozen adres en de opgehaalde kalender worden in de browser onthouden (localStorage). Bij een volgend bezoek staat alles direct op het scherm; pas als de gegevens ouder zijn dan 6 uur vraagt de app ze opnieuw op. Als de server dan niet bereikbaar is, blijft de opgeslagen kalender zichtbaar. Een directe link kan ook: `https://<domein>/?adres=5081CV%2012`.
