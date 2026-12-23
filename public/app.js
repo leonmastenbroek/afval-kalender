@@ -9,17 +9,57 @@ const REFRESH_MS = 60 * 60 * 1000;
 const UPCOMING_WEEKS = 6;
 
 const WASTE_TYPES = [
-  { key: "gft", match: /gft|groente|fruit/, name: "GFT", long: "Groente-, fruit- en tuinafval", color: "#5f8f4e", tip: "Schillen, etensresten, bladeren en gras. Geen plastic zakjes, ook geen ‘afbreekbare’." },
+  { key: "gft", match: /gft|groente|fruit/, name: "GFT", long: "Groente-, fruit- en tuinafval", color: "#5f8f4e", tip: "Schillen, etensresten, bladeren en gras. Geen plastic zakjes; composteerbare mogen alleen als je gemeente dat toestaat." },
   { key: "pmd", match: /pmd|plastic|pbd|pd\b|drankkarton/, name: "PMD", long: "Plastic, metaal en drankkartons", color: "#e08a2e", tip: "Spoel verpakkingen niet om; leeg is genoeg. Druk flessen en pakken niet plat, dan sorteren machines ze beter." },
   { key: "papier", match: /papier|karton|opk/, name: "Papier", long: "Papier en karton", color: "#3f6fa8", tip: "Vouw dozen plat en houd het papier droog. Pizzadozen met vet horen bij het restafval." },
   { key: "restafval", match: /rest/, name: "Restafval", long: "Restafval", color: "#555b5e", tip: "Wat je niet kunt scheiden. Glas, textiel en klein chemisch afval breng je apart weg." },
-  { key: "glas", match: /glas/, name: "Glas", long: "Glas", color: "#3f8f8a", tip: "Alleen potten en flessen, zonder dop of deksel." },
+  { key: "glas", match: /glas/, name: "Glas", long: "Glas", color: "#3f8f8a", tip: "Alleen potten en flessen. Drinkglazen en ovenschalen horen bij het restafval." },
   { key: "textiel", match: /textiel|kleding/, name: "Textiel", long: "Textiel en kleding", color: "#8b65a0", tip: "Schoon en droog, in een dichte zak. Schoenen per paar aan elkaar." },
   { key: "kerstbomen", match: /kerstbo/, name: "Kerstboom", long: "Kerstbomen", color: "#2f6b45", tree: true, tip: "Haal alle versiering, de piek en de pot eraf voordat je de boom aan de straat legt." },
   { key: "snoeiafval", match: /snoei|takken|tuinafval|grof tuin/, name: "Snoeiafval", long: "Snoei- en tuinafval", color: "#8a6d3b", tip: "Bundel takken in bossen van maximaal 1,5 meter lang." },
   { key: "grofvuil", match: /grof/, name: "Grofvuil", long: "Grofvuil", color: "#7d7466", tip: "Grofvuil wordt meestal alleen op afspraak opgehaald." },
   { key: "kca", match: /kca|chemisch|klein gevaarlijk/, name: "Chemisch", long: "Klein chemisch afval", color: "#b5524a", tip: "Lever chemisch afval nooit los af; geef het mee aan de chemokar of breng het naar de milieustraat." },
 ];
+
+// Scheidingswijzer: de gemene deler van de landelijke wel/niet-lijsten (GFT: VANG-HHA, PMD: Verpact/VNG vanaf
+// 1-1-2026) en Milieu Centraal. Waar gemeenten van elkaar verschillen staat dat in `varies`, niet in de lijsten.
+const SORTING_GUIDE = {
+  gft: {
+    yes: ["Schillen en etensresten, ook vlees, vis en botjes", "Koffiedik, koffiefilters, koffiepads en theezakjes", "Eierschalen en notendoppen", "Bladeren, gras, bloemen en planten", "Keukenpapier met etensresten"],
+    no: ["Plastic en composteerbare verpakkingen", "Koffiecups", "Kattenbakvulling en luiers", "Zand, stenen en grind"],
+    varies: "Composteerbare gft-zakjes met het kiemplantlogo mogen niet in elke gemeente.",
+  },
+  pmd: {
+    yes: ["Plastic flessen, bakjes, zakken en folie", "Blikjes, conserven, doppen en deksels", "Drinkpakken", "Lege spuitbussen uit het huishouden", "Koffiecups van plastic of aluminium"],
+    no: ["Verpakkingen waar nog iets in zit", "Speelgoed en ander hard plastic", "Piepschuim", "Fruitnetjes", "Gasflesjes en medisch afval"],
+    varies: "In sommige gemeenten mag pmd bij het restafval; het wordt er dan later uitgehaald.",
+  },
+  papier: {
+    yes: ["Kranten, folders en enveloppen", "Kartonnen dozen, plat gevouwen", "Wc-rolletjes", "Kassabonnen"],
+    no: ["Tissues en keukenpapier", "Dozen met etensresten of veel vet", "Drinkpakken", "Behang", "Ordners met plastic of metaal"],
+    varies: "Grote kartonnen dozen mogen niet overal mee.",
+  },
+  restafval: {
+    yes: ["Kattenbakvulling en stofzuigerzakken", "Tissues en vieze pizzadozen", "Drinkglazen en ovenschalen", "Piepschuim"],
+    no: ["Batterijen, verf en ander chemisch afval", "Elektrische apparaten", "Glazen potten en flessen", "Kleding en schoenen", "Gft en papier"],
+    varies: "Luiers horen hier, tenzij je gemeente ze apart inzamelt. Pmd mag er alleen bij als je gemeente dat zegt.",
+  },
+  glas: {
+    yes: ["Glazen flessen", "Glazen potten, een restje is niet erg"],
+    no: ["Drinkglazen en vazen", "Ovenschalen en kristal", "Spiegels en ruiten"],
+    varies: "Een dop of deksel mag er meestal op blijven.",
+  },
+  textiel: {
+    yes: ["Kleding, ook kapot of versleten", "Schoenen, per paar aan elkaar", "Dekens en kussenslopen"],
+    no: ["Nat textiel", "Textiel met olie of verf"],
+    varies: "Dekbedden en kussens mogen niet overal mee.",
+  },
+  kca: {
+    yes: ["Batterijen", "Verf en verdunner", "Spaarlampen en tl-buizen", "Vloeibare gootsteenontstopper"],
+    no: ["Injectienaalden (die gaan in een naaldenbox)"],
+    varies: "Medicijnen kun je meestal bij de apotheek inleveren. Lege, droge verfblikken mogen vaak bij het restafval.",
+  },
+};
 
 const els = {
   headerLocation: document.getElementById("header-location"),
@@ -139,6 +179,20 @@ function wasteInfo(pickup) {
   const haystack = `${pickup.type} ${pickup.label}`.toLowerCase();
   const found = WASTE_TYPES.find((type) => type.match.test(haystack));
   return found || { key: pickup.type, name: pickup.label, long: pickup.label, color: "#8c928a", tip: "Kijk op de site van je gemeente wat hierbij hoort." };
+}
+
+// Een duobak (sleutel "papier+pmd") krijgt de lijsten van beide vakken; onbekende soorten krijgen niets.
+function sortingGuide(info) {
+  const keys = info.key.split("+").filter((key) => Object.hasOwn(SORTING_GUIDE, key));
+  if (!keys.length) return "";
+  const list = (title, className, items) => `<div class="${className}"><p>${title}</p><ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul></div>`;
+  const parts = keys.map((key) => {
+    const { yes, no, varies } = SORTING_GUIDE[key];
+    const heading = keys.length > 1 ? `<h3>${WASTE_TYPES.find((type) => type.key === key).long}</h3>` : "";
+    return `${heading}<div class="guide-lists">${list("Wel", "guide-yes", yes)}${list("Niet", "guide-no", no)}</div>
+      <p class="guide-varies"><strong>Verschilt per gemeente:</strong> ${varies}</p>`;
+  });
+  return `<details class="guide" data-key="${escapeHtml(info.key)}"><summary>Wat hoort erin?<span class="visually-hidden"> (${escapeHtml(info.name)})</span></summary>${parts.join("")}</details>`;
 }
 
 function shade(hex, amount) {
@@ -501,6 +555,8 @@ function renderBins() {
     els.binList.innerHTML = `<p class="empty-copy">${state.address ? "Geen komende ophaaldagen gevonden." : "Nog geen gegevens."}</p>`;
     return;
   }
+  // Opengeklapte wijzers blijven open als de gegevens worden ververst
+  const openGuides = new Set([...els.binList.querySelectorAll(".guide[open]")].map((guide) => guide.dataset.key));
   els.binList.innerHTML = types
     .map((next) => {
       const sameType = state.pickups.filter((p) => p.info.key === next.info.key);
@@ -519,9 +575,11 @@ function renderBins() {
           <p class="bin-relative">${escapeHtml(capitalize(relativeDay(next.day)))}</p>
           <p class="bin-date">${escapeHtml(fmtLong.format(next.day))}${rhythm ? ` · ${rhythm}` : ""}</p>
         </div>
+        ${sortingGuide(next.info)}
       </div>`;
     })
     .join("");
+  els.binList.querySelectorAll(".guide").forEach((guide) => { guide.open = openGuides.has(guide.dataset.key); });
 }
 
 function renderNext() {

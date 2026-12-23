@@ -37,6 +37,7 @@ There are no tests. Verify changes with `npm run check` and by calling the API o
 - Client cache (localStorage): `kliko-address` (chosen address; skips the geolocation prompt on later visits) and `kliko-pickups` (last API response for that address, reused for 6 h, shown immediately and as fallback when the API fails).
 - Duo bins (Burgerportaal types like `papier-pmd`, `rest-gfte`) are drawn as two-colour kliko's via `color2` in `wasteInfo`.
 - Waste type → name/colour/tip mapping is `WASTE_TYPES` in `app.js` (matched against type code + label).
+- Sorting guide ("Wat hoort erin?", `SORTING_GUIDE` + `sortingGuide` in `app.js`): static, national common denominator, shown as `<details>` per container; duo bins show both parts, types without an entry show nothing. Sources: VANG-HHA wel/niet-lijst gft (tea bags and coffee pads allowed since 2023), the national PMD list valid from 2026-01-01 (`vang-hha.nl/wel-lijsten`), Milieu Centraal, circulairmaterialenplan.nl (KCA). Put anything municipalities disagree on in `varies`, not in `yes`/`no`.
 
 ## Deploy
 
