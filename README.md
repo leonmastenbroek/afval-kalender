@@ -27,7 +27,6 @@ Om de kalender op te halen is je adres wel even nodig. Dit gebeurt er dan mee, e
 - **Kalender ophalen**: je adres gaat via onze server bij Cloudflare naar de afvalbron van je gemeente (mijnafvalwijzer.nl, Burgerportaal of Reinis) en, als die niets vindt of niet bereikbaar is, naar binable.app.
 - **Tijdelijke cache**: de opgehaalde kalender blijft maximaal 7 dagen per adres in de cache van Cloudflare staan, zodat de app snel is en blijft werken als een bron uitvalt. Daar staat niet bij wie het adres heeft opgevraagd.
 - **Technische logs**: Cloudflare bewaart tijdelijk logs van verzoeken om storingen te kunnen oplossen. Daarin kunnen het opgevraagde adres en technische gegevens zoals je IP-adres staan.
-- **Lettertypen**: die worden geladen van Google Fonts, dat daarbij je IP-adres ontvangt.
 
 De broncode is openbaar, dus je kunt dit zelf nakijken: [github.com/leonmastenbroek/afval-kalender](https://github.com/leonmastenbroek/afval-kalender).
 

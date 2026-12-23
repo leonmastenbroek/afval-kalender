@@ -7,4 +7,8 @@
   Permissions-Policy: geolocation=(self)
   Strict-Transport-Security: max-age=31536000
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.pdok.nl; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+
+# Lettertypen veranderen nooit (nieuwe versie = nieuwe bestandsnaam)
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
