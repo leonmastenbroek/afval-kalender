@@ -320,21 +320,25 @@ function shade(hex, amount) {
   return `#${[16, 8, 0].map((shift) => channel(shift).toString(16).padStart(2, "0")).join("")}`;
 }
 
-function binSvg(info, { open = false } = {}) {
+// dressed: met de versiering van het actieve feestdagthema (themes.js). Een hoedje steekt boven de kliko uit; de viewBox
+// groeit dan mee, want Safari kapt een element met filter af op zijn eigen kader.
+function binSvg(info, { open = false, dressed = false } = {}) {
   if (info.tree) {
     return `<svg viewBox="0 0 60 80" aria-hidden="true"><path d="M30 6 12 34h9L8 54h15L12 68h36L37 54h15L39 34h9Z" fill="${info.color}"/><path d="M30 6 12 34h9L8 54h15L12 68h18Z" fill="${shade(info.color, 18)}"/><rect x="26" y="66" width="8" height="10" rx="1.5" fill="#7a5a43"/></svg>`;
   }
   const body = info.color;
   const dark = shade(info.color, -34);
   const light = shade(info.color, 22);
+  const { hat = "", badge = "" } = (dressed && activeTheme) || {};
   const lid = open
-    ? `<g class="bin-lid is-open"><path d="M9 17 49 9" stroke="${dark}" stroke-width="6" stroke-linecap="round"/><path d="M46 8h6" stroke="${dark}" stroke-width="4" stroke-linecap="round"/></g>`
-    : `<g class="bin-lid"><rect x="7" y="13" width="46" height="7" rx="3" fill="${dark}"/><rect x="46" y="9" width="8" height="5" rx="2" fill="${dark}"/></g>`;
-  return `<svg viewBox="0 0 60 80" aria-hidden="true">
+    ? `<g class="bin-lid is-open"><path d="M9 17 49 9" stroke="${dark}" stroke-width="6" stroke-linecap="round"/><path d="M46 8h6" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>${hat && `<g transform="rotate(-11.5 28 13) translate(0 -2)">${hat}</g>`}</g>`
+    : `<g class="bin-lid"><rect x="7" y="13" width="46" height="7" rx="3" fill="${dark}"/><rect x="46" y="9" width="8" height="5" rx="2" fill="${dark}"/>${hat}</g>`;
+  return `<svg viewBox="${hat ? "0 -28 60 108" : "0 0 60 80"}" aria-hidden="true">
     <path d="M10 20h40l-4 50a4 4 0 0 1-4 3.6H18a4 4 0 0 1-4-3.6Z" fill="${body}"/>
     ${info.color2 ? `<path d="M30 20h20l-4 50a4 4 0 0 1-4 3.6H30Z" fill="${info.color2}"/><path d="M30 20v53.6" stroke="${dark}" stroke-width="1.4" opacity=".5"/>` : ""}
     <path d="M10 20h13l-2 53.6h-3a4 4 0 0 1-4-3.6Z" fill="${light}" opacity=".55"/>
     <path d="M17 30h26M18 40h24" stroke="${dark}" stroke-width="1.6" stroke-linecap="round" opacity=".35"/>
+    ${badge}
     ${lid}
     <circle cx="19" cy="74" r="5" fill="#2c3331"/><circle cx="19" cy="74" r="2" fill="#7d8581"/>
     <circle cx="41" cy="74" r="5" fill="#2c3331"/><circle cx="41" cy="74" r="2" fill="#7d8581"/>
@@ -637,7 +641,7 @@ function renderWeek() {
       .map((pickup, index) => {
         const done = pickup.day < now && !weekPickups.some((p) => p.info.key === pickup.info.key && p.day >= now);
         return `<button type="button" class="curb-bin${done ? " is-done" : ""}" style="--i:${index}" data-name="${escapeHtml(pickup.info.name)}" aria-label="Laat Arthur of Annabel de ${escapeHtml(pickup.info.name)}-kliko ophalen">
-          ${binSvg(pickup.info, { open: done })}
+          ${binSvg(pickup.info, { open: done, dressed: true })}
           <span class="curb-label">${escapeHtml(pickup.info.name)}</span>
         </button>`;
       })
@@ -903,7 +907,8 @@ async function pickupBin(bin) {
     const binLeft = binBox.left - art.left;
 
     // Het kind is een stuk groter dan de kliko; de rechterhand (≈ 95% van de breedte) pakt de linkerrand.
-    const height = binBox.height * 1.75;
+    // Gerekend vanaf de breedte: de hoogte van de kliko verschilt met en zonder feesthoedje.
+    const height = binBox.width * (80 / 60) * 1.75;
     const width = height * (320 / 420);
     layer.style.height = `${height}px`;
     layer.style.width = `${width}px`;
@@ -963,6 +968,7 @@ els.curb.addEventListener("click", (event) => {
 });
 
 function render() {
+  applyTheme();
   renderIntro();
   renderWeek();
   renderBins();

@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="themes.css">
   </head>
   <body>
     <main class="page-shell">
@@ -41,6 +42,7 @@
         <p class="eyebrow"><span id="week-label">WEEK --</span><span class="eyebrow-line"></span><span id="range-label">--</span></p>
         <h1>Welke kliko gaat<br><span>er deze week aan de straat?</span></h1>
         <p class="intro-copy">Vul je adres in of deel je locatie. Je ziet direct welke containers deze week worden geleegd, en wat er daarna komt.</p>
+        <p class="theme-greeting" id="theme-greeting" hidden></p>
       </section>
 
       <section class="address-card" aria-label="Adres">
@@ -69,10 +71,11 @@
         <div class="hero-art" aria-hidden="true">
           <svg class="street" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
             <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dfe9dc"/><stop offset="1" stop-color="#f3eedf"/></linearGradient>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="sky-top"/><stop class="sky-bottom" offset="1"/></linearGradient>
             </defs>
             <path fill="url(#sky)" d="M0 0h1200v300H0z"/>
-            <g class="clouds" fill="#fff" opacity=".8">
+            <g id="theme-sky"></g>
+            <g class="clouds" fill="#fff">
               <g class="cloud cloud-a"><ellipse cx="60" cy="52" rx="58" ry="13"/><ellipse cx="78" cy="42" rx="30" ry="17"/></g>
               <g class="cloud cloud-b"><ellipse cx="50" cy="96" rx="44" ry="10"/><ellipse cx="62" cy="88" rx="22" ry="13"/></g>
             </g>
@@ -84,10 +87,12 @@
               <circle cx="420" cy="150" r="38" fill="#8fae7d"/><circle cx="452" cy="170" r="28" fill="#7c9d6c"/><rect x="430" y="170" width="8" height="42" fill="#7a6250"/>
               <circle cx="790" cy="156" r="30" fill="#8fae7d"/><rect x="786" y="172" width="8" height="40" fill="#7a6250"/>
             </g>
+            <g id="theme-street"></g>
             <path d="M0 208h1200v14H0z" fill="#d8d2c3"/>
             <path d="M0 222h1200v78H0z" fill="#4c5652"/>
             <path d="M0 258h1200" stroke="#e9e3d3" stroke-width="3" stroke-dasharray="34 26" opacity=".6"/>
           </svg>
+          <div class="theme-particles" id="theme-particles"></div>
           <div class="curb" id="curb"></div>
           <div class="art-caption"><span class="caption-rule"></span><span id="scene-caption">ZOEK EEN ADRES OM TE BEGINNEN</span></div>
         </div>
@@ -189,6 +194,7 @@
         <button class="primary-button" id="privacy-ok" type="button">Duidelijk</button>
       </div>
     </dialog>
+    <script src="themes.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

@@ -6,6 +6,13 @@
   --card: #fffefa;
   --green: #526e5d;
   --line: #e9e7df;
+  /* Deze kunnen per feestdag anders zijn, zie themes.css */
+  --deep: #354c43;
+  --accent: #80917f;
+  --dot: #e08a2e;
+  --sky-top: #dfe9dc;
+  --sky-bottom: #f3eedf;
+  --cloud: .8;
   font-family: "DM Sans", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -25,7 +32,7 @@ h1, h2, p { margin-top: 0; }
 .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; color: #5f8f4e; }
 .brand-mark svg { width: 32px; height: 32px; }
 .brand-name { font: 800 20px/1 "Manrope", sans-serif; letter-spacing: -1px; }
-.brand-name span { color: #e08a2e; }
+.brand-name span { color: var(--dot); }
 .topbar-right { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13px; font-weight: 600; color: #56635b; }
 #header-location { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40vw; }
 .live-dot, .api-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: #83a782; box-shadow: 0 0 0 3px #83a78224; }
@@ -39,7 +46,7 @@ h1, h2, p { margin-top: 0; }
 .eyebrow { display: flex; align-items: center; gap: 11px; }
 .eyebrow-line { display: inline-block; height: 1px; width: 24px; background: #d7d4ca; }
 h1 { margin: 17px 0 12px; font: 700 clamp(36px, 5.2vw, 56px)/1.07 "Manrope", sans-serif; letter-spacing: -3px; }
-h1 span { color: #80917f; }
+h1 span { color: var(--accent); }
 .intro-copy { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 520px; }
 
 /* Adres */
@@ -59,8 +66,8 @@ h1 span { color: #80917f; }
 .suggestions li { padding: 10px 12px; border-radius: 8px; font-size: 14px; cursor: pointer; }
 .suggestions li:hover, .suggestions li.is-active { background: #f1f4ec; }
 .primary-button, .ghost-button { height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border-radius: 12px; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background .2s, transform .15s, border-color .2s; }
-.primary-button { border: 0; background: #354c43; color: #fffaf0; }
-.primary-button:hover { background: #2a3f37; }
+.primary-button { border: 0; background: var(--deep); color: #fffaf0; }
+.primary-button:hover { background: color-mix(in srgb, var(--deep) 84%, black); }
 .ghost-button { border: 1px solid #e4e1d6; background: transparent; color: #4b5f53; }
 .ghost-button:hover { background: #f5f4ed; }
 .primary-button:active, .ghost-button:active { transform: scale(.97); }
@@ -75,6 +82,9 @@ h1 span { color: #80917f; }
 .hero-card { margin-top: 17px; background: var(--card); border: 1px solid #eeece4; border-radius: 17px; overflow: hidden; box-shadow: 0 10px 38px #34423708; animation: card-arrive .7s ease-out .08s both; }
 .hero-art { position: relative; height: clamp(200px, 25vw, 270px); overflow: hidden; background: #e4ebdf; }
 .street { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky-top { stop-color: var(--sky-top); }
+.sky-bottom { stop-color: var(--sky-bottom); }
+.clouds { opacity: var(--cloud); }
 .cloud { animation: cloud-drift 60s linear infinite; }
 .cloud-a { animation-duration: 70s; }
 .cloud-b { animation-duration: 95s; animation-delay: -40s; }
@@ -135,10 +145,10 @@ h1 span { color: #80917f; }
 .day-bin span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .day-empty { color: #c9cbc3; }
 .week-day.has-pickup { border-color: #d6e2cd; background: linear-gradient(160deg, #f4f8ef, #fffef9 75%); box-shadow: 0 5px 18px #5f8f4e14; }
-.week-day.is-today { border-color: #354c43; box-shadow: 0 0 0 1px #354c43; }
+.week-day.is-today { border-color: var(--deep); box-shadow: 0 0 0 1px var(--deep); }
 .week-day.is-past { opacity: .5; }
 .week-day.is-past .day-bin svg { filter: grayscale(.5); }
-.today-tag { position: absolute; top: -8px; padding: 2px 7px; border-radius: 100px; background: #354c43; color: #fffaf0; font-size: 9px; font-weight: 700; letter-spacing: .5px; }
+.today-tag { position: absolute; top: -8px; padding: 2px 7px; border-radius: 100px; background: var(--deep); color: #fffaf0; font-size: 9px; font-weight: 700; letter-spacing: .5px; }
 .hero-foot { min-height: 30px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; color: #93978f; font-size: 11px; border-top: 1px solid var(--line); padding-top: 12px; }
 .address-line { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .api-state { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
@@ -186,7 +196,7 @@ h1 span { color: #80917f; }
 .guide-source { margin: 10px 0 8px; color: #858a81; font-size: 11px; line-height: 1.55; }
 .guide-source a { color: #5d7a5f; }
 
-.note-card { position: relative; overflow: hidden; padding: 25px 23px 20px; background: #354c43; color: #fffaf0; }
+.note-card { position: relative; overflow: hidden; padding: 25px 23px 20px; background: var(--deep); color: #fffaf0; }
 .note-card::after { content: ""; position: absolute; width: 210px; height: 210px; right: -110px; top: -100px; border: 1px solid #fff2d21a; border-radius: 50%; box-shadow: 0 0 0 18px #fff2d20a, 0 0 0 38px #fff2d207; }
 .note-card .card-eyebrow { position: relative; z-index: 1; margin-top: 4px; color: #d5c9b2; font-size: 9px; }
 .note-card h2 { position: relative; z-index: 1; margin-top: 12px; font-size: 22px; color: #fffaf0; }

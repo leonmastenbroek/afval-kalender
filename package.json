@@ -6,7 +6,7 @@
     "dev": "wrangler dev",
     "build": "npm run check",
     "deploy": "wrangler deploy",
-    "check": "node --check lib/ophaaldata.js && node --check src/worker.js && node --check functions/api/ophaaldata.js && node --check functions/healthz.js && node --check public/app.js"
+    "check": "node --check lib/ophaaldata.js && node --check src/worker.js && node --check functions/api/ophaaldata.js && node --check functions/healthz.js && node --check public/themes.js && node --check public/app.js"
   },
   "engines": {
     "node": ">=22"
