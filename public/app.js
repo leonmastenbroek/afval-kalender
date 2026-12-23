@@ -1129,6 +1129,15 @@ setInterval(() => loadPickups(), REFRESH_MS);
 /* ---------- Start ---------- */
 
 render();
+// Vangnet naast touch-action in styles.css: Safari op iOS laat knijpzoomen anders op sommige plekken toch toe.
+// De gesture-events bestaan alleen in Safari.
+for (const type of navigator.maxTouchPoints ? ["gesturestart", "gesturechange"] : []) {
+  document.addEventListener(type, event => event.preventDefault(), { passive: false });
+}
+document.addEventListener("touchmove", event => {
+  if (event.touches.length > 1 && event.cancelable) event.preventDefault();
+}, { passive: false });
+
 try {
   const linked = new URLSearchParams(location.search).get("adres");
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
