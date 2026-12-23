@@ -80,11 +80,14 @@ h1 span { color: #80917f; }
 .curb-bin:focus-visible { outline: none; }
 .curb-bin:focus-visible svg { outline: 2px solid #fffefa; outline-offset: 4px; border-radius: 6px; }
 .curb-label { transition: opacity .2s ease; }
+/* De kliko die wordt meegenomen gaat vóór de andere langs */
+.curb-bin.is-taken { z-index: 1; }
 .curb-bin.is-taken .curb-label { opacity: 0; }
 .curb-bin.is-away { opacity: 0; transition: opacity .3s ease; }
 
 /* Arthur en Annabel (draaipunten komen uit data-pivot, zie collectorLayer in app.js) */
-.collector { position: absolute; z-index: 2; left: 0; bottom: 0; display: none; pointer-events: none; filter: drop-shadow(0 6px 6px #1d2a2633); }
+/* De padding (met even grote negatieve marge) geeft uitgestoken handen ruimte: Safari kapt een element met filter af op zijn eigen kader. */
+.collector { position: absolute; z-index: 2; left: 0; bottom: 0; box-sizing: content-box; padding: 40px; margin: -40px; display: none; pointer-events: none; filter: drop-shadow(0 6px 6px #1d2a2633); }
 .collector.is-visible { display: block; }
 .collector svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .collector [id$="-arm-right"] { transition: transform .3s ease; }
