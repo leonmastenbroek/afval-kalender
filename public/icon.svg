@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Kliko</title>
+  <defs>
+    <linearGradient id="arthur-hair" x1="0" y1="0" x2="0.85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f9e3ad"/><stop offset="1" stop-color="#d4aa6b"/>
+    </linearGradient>
+    <linearGradient id="arthur-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffdfc5"/><stop offset="1" stop-color="#f4b998"/>
+    </linearGradient>
+    <linearGradient id="icon-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9e7d3"/><stop offset="1" stop-color="#f6f1e3"/></linearGradient>
+    <radialGradient id="icon-sun" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#fff8df"/><stop offset="1" stop-color="#fff8df" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#icon-sky)"/>
+  <circle cx="256" cy="190" r="210" fill="url(#icon-sun)"/>
+  <path d="M0 404 Q256 384 512 404 V512 H0Z" fill="#e3dccb"/>
+  <g transform="translate(256 256) scale(.86) translate(-256 -256)">
+    <ellipse cx="256" cy="452" rx="150" ry="16" fill="#3d4a40" opacity=".18"/>
+    <!-- AJ achter de kliko -->
+    <g transform="translate(70.85 49.5) scale(1.15)" stroke-linecap="round" stroke-linejoin="round"><g data-part="head">
+      <path d="M91 96 Q79 84 78 102 Q76 119 94 126 L102 119Z" fill="#f5bf9e" stroke="#bb876c" stroke-width="2.4"/>
+      <path d="M229 96 Q242 84 243 102 Q245 119 226 126 L218 119Z" fill="#f5bf9e" stroke="#bb876c" stroke-width="2.4"/>
+      <path d="M86 102 Q93 100 95 112 M235 102 Q228 100 226 112" stroke="#d9977c" stroke-width="2.8" fill="none"/>
+      <path d="M90 73 Q91 35 159 32 Q225 35 230 75 L228 116 Q225 143 206 161 Q188 179 161 183 Q132 180 113 161 Q93 143 90 115Z" fill="url(#arthur-skin)" stroke="#af7f63" stroke-width="2.8"/>
+      <path d="M103 112 Q113 103 126 109 Q139 115 132 126 Q117 132 105 124Z M188 109 Q203 103 216 112 Q221 126 207 130 Q194 133 187 125Z" fill="#edaa93" opacity=".65"/>
+      <g data-part="brows" fill="none" stroke="#a78254" stroke-width="3.3">
+        <path d="M111 91 Q121 85 134 91"/><path d="M186 91 Q198 85 209 91"/>
+      </g>
+      <g data-part="eyes">
+        <g data-part="eye-left">
+          <path d="M109 105 Q123 94 137 105 Q125 116 111 110Z" fill="#fff7e9"/>
+          <ellipse cx="125" cy="105" rx="8" ry="8.5" fill="#6d9cae"/>
+          <ellipse cx="125" cy="105" rx="5.1" ry="6.4" fill="#263a49"/>
+          <circle cx="127.5" cy="102" r="2.3" fill="#fff"/>
+          <path d="M109 105 Q122 94 137 105" fill="none" stroke="#71554c" stroke-width="2.7"/>
+        </g>
+        <g data-part="eye-right">
+          <path d="M183 105 Q197 94 211 105 L209 110 Q195 116 183 105Z" fill="#fff7e9"/>
+          <ellipse cx="196" cy="105" rx="8" ry="8.5" fill="#6d9cae"/>
+          <ellipse cx="196" cy="105" rx="5.1" ry="6.4" fill="#263a49"/>
+          <circle cx="198.5" cy="102" r="2.3" fill="#fff"/>
+          <path d="M183 105 Q197 94 211 105" fill="none" stroke="#71554c" stroke-width="2.7"/>
+        </g>
+      </g>
+      <path d="M159 107 Q154 116 153 120 Q158 126 166 122" fill="none" stroke="#cc9479" stroke-width="2.5"/>
+      <path d="M126 136 Q158 145 193 135 Q190 155 177 162 Q159 173 142 161 Q130 154 126 136Z" fill="#824339" stroke="#9e6050" stroke-width="2.5"/>
+      <path d="M130 138 Q160 145 190 137 L186 145 Q158 153 134 145Z" fill="#fff7e7"/>
+      <path d="M142 159 Q160 150 178 159 Q162 169 151 164Z" fill="#df867f"/>
+      <path d="M125 135 Q122 138 123 143 M194 135 Q198 138 196 143" fill="none" stroke="#d39478" stroke-width="2.3"/>
+      <!-- The blond fringe is based on the supplied photo. -->
+      <g data-part="hair-shape">
+        <path d="M88 112 Q79 93 81 67 Q80 41 105 24 Q128 8 162 12 Q204 10 227 38 Q245 56 239 86 L230 111 Q225 93 220 79 Q216 65 204 56 Q212 75 207 92 Q196 78 188 63 Q190 80 183 91 Q174 74 168 57 Q165 76 157 93 Q149 78 149 59 Q141 80 128 88 Q132 70 130 60 Q116 76 104 89 L99 108 Q95 113 88 112Z" fill="url(#arthur-hair)" stroke="#b48c56" stroke-width="2.7"/>
+        <path d="M92 76 Q99 44 131 31 Q113 49 103 76 M111 61 Q132 27 162 24 Q145 38 139 58 M152 64 Q157 35 176 25 Q172 41 169 54 M184 29 Q201 46 202 63 M204 33 Q222 44 229 66" fill="none" stroke="#fff0c8" stroke-width="4"/>
+        <path d="M99 50 Q112 30 134 25 M148 29 Q154 25 165 23 M176 36 Q183 49 184 61 M215 55 Q224 70 225 85 M118 69 L108 84" fill="none" stroke="#c69b61" stroke-width="2" opacity=".75"/>
+      </g>
+    </g></g>
+    <!-- Deksel op zijn hoofd -->
+    <g transform="translate(0 16) rotate(-8 256 52)">
+      <rect x="140" y="36" width="232" height="26" rx="12" fill="#3d6d2c"/>
+      <rect x="150" y="40" width="120" height="7" rx="3.5" fill="#ffffff" opacity=".18"/>
+      <rect x="352" y="24" width="30" height="18" rx="7" fill="#3d6d2c"/>
+    </g>
+    <!-- Kliko -->
+    <path d="M146 262 H366 L348 428 Q346 446 328 446 H184 Q166 446 164 428 Z" fill="#5f8f4e"/>
+    <path d="M146 262 H206 L198 446 H184 Q166 446 164 428 Z" fill="#7fae6c" opacity=".6"/>
+    <path d="M186 310 H326 M190 352 H322" stroke="#3d6d2c" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+    <text x="256" y="402" text-anchor="middle" font-family="Manrope, 'Arial Rounded MT Bold', Arial, sans-serif" font-weight="800" font-size="62" letter-spacing="2" fill="#ffffff" opacity=".8">AJ</text>
+    <rect x="134" y="246" width="244" height="26" rx="11" fill="#3d6d2c"/>
+    <g transform="translate(186 247) scale(1 1)">
+    <path d="M-22 10 Q-24 -8 -8 -12 Q10 -15 22 -6 Q27 4 22 14 Q4 20 -14 18 Z" fill="url(#arthur-skin)" stroke="#b47b60" stroke-width="3"/>
+    <path d="M-8 -10 L-9 6 M3 -12 L2 6 M13 -9 L12 7" stroke="#ce9478" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+    <g transform="translate(326 247) scale(-1 1)">
+    <path d="M-22 10 Q-24 -8 -8 -12 Q10 -15 22 -6 Q27 4 22 14 Q4 20 -14 18 Z" fill="url(#arthur-skin)" stroke="#b47b60" stroke-width="3"/>
+    <path d="M-8 -10 L-9 6 M3 -12 L2 6 M13 -9 L12 7" stroke="#ce9478" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+    <circle cx="196" cy="446" r="20" fill="#2c3331"/><circle cx="196" cy="446" r="8" fill="#7d8581"/>
+    <circle cx="316" cy="446" r="20" fill="#2c3331"/><circle cx="316" cy="446" r="8" fill="#7d8581"/>
+  </g>
+</svg>

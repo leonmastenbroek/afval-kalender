@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3eb">
+    <meta name="description" content="Zie in één oogopslag welke kliko's er deze week aan de straat moeten.">
+    <title>Kliko — wat gaat er deze week aan de straat?</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Kliko">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Kliko, startpagina">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none"><path d="M9 12h18l-2 18a2 2 0 0 1-2 1.8H13a2 2 0 0 1-2-1.8L9 12Z" fill="currentColor" opacity=".22"/><path d="M9 12h18l-2 18a2 2 0 0 1-2 1.8H13a2 2 0 0 1-2-1.8L9 12ZM6.5 8.5h23M15 8.5V6h6v2.5M15.5 17v9m5-9v9" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">kliko<span>.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="header-location">Geen adres</span>
+          <button class="icon-button" id="locate-button" type="button" aria-label="Gebruik mijn locatie" title="Gebruik mijn locatie">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.7"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow"><span id="week-label">WEEK --</span><span class="eyebrow-line"></span><span id="range-label">--</span></p>
+        <h1>Welke kliko gaat<br><span>er deze week aan de straat?</span></h1>
+        <p class="intro-copy">Vul je adres in of deel je locatie. Je ziet direct welke containers deze week worden geleegd, en wat er daarna komt.</p>
+      </section>
+
+      <section class="address-card" aria-label="Adres">
+        <form id="address-form" class="address-form" autocomplete="off">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <label class="visually-hidden" for="address-input">Adres</label>
+            <input id="address-input" type="text" inputmode="search" placeholder="Straat en huisnummer, of postcode en huisnummer" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" role="combobox">
+            <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+          </div>
+          <button class="primary-button" type="submit">Toon ophaaldagen</button>
+          <button class="ghost-button" id="locate-inline" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+            Mijn locatie
+          </button>
+        </form>
+        <p class="address-hint" id="address-hint">Bijvoorbeeld <button type="button" class="link-button" data-example="Schorsmolenpad 12, Hilvarenbeek">Schorsmolenpad 12, Hilvarenbeek</button> of <button type="button" class="link-button" data-example="5081CV 12">5081CV 12</button></p>
+      </section>
+
+      <div id="notice" class="notice" role="status" hidden></div>
+
+      <section class="hero-card" id="hero-card" aria-label="Deze week">
+        <div class="hero-art" aria-hidden="true">
+          <svg class="street" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dfe9dc"/><stop offset="1" stop-color="#f3eedf"/></linearGradient>
+            </defs>
+            <path fill="url(#sky)" d="M0 0h1200v300H0z"/>
+            <g class="clouds" fill="#fff" opacity=".8">
+              <g class="cloud cloud-a"><ellipse cx="60" cy="52" rx="58" ry="13"/><ellipse cx="78" cy="42" rx="30" ry="17"/></g>
+              <g class="cloud cloud-b"><ellipse cx="50" cy="96" rx="44" ry="10"/><ellipse cx="62" cy="88" rx="22" ry="13"/></g>
+            </g>
+            <g class="houses">
+              <path d="M40 210V128l70-52 70 52v82Z" fill="#cdbfa7"/><path d="M28 134 110 72l82 62" fill="none" stroke="#a6584a" stroke-width="12" stroke-linejoin="round"/><rect x="88" y="160" width="34" height="50" rx="3" fill="#8b6c55"/><rect x="58" y="140" width="22" height="22" rx="2" fill="#f4e7c4"/><rect x="140" y="140" width="22" height="22" rx="2" fill="#f4e7c4"/>
+              <path d="M200 210V112h150v98Z" fill="#b9a68b"/><path d="M190 116 275 58l85 58" fill="#7d4c41"/><rect x="258" y="162" width="32" height="48" rx="3" fill="#6f5a49"/><rect x="216" y="132" width="26" height="24" rx="2" fill="#f4e7c4"/><rect x="306" y="132" width="26" height="24" rx="2" fill="#f4e7c4"/>
+              <path d="M860 210V124l78-56 78 56v86Z" fill="#cdbfa7"/><path d="M848 130 938 64l90 66" fill="none" stroke="#8d4f45" stroke-width="12" stroke-linejoin="round"/><rect x="920" y="160" width="34" height="50" rx="3" fill="#8b6c55"/><rect x="880" y="140" width="24" height="22" rx="2" fill="#f4e7c4"/><rect x="972" y="140" width="24" height="22" rx="2" fill="#f4e7c4"/>
+              <path d="M1036 210v-96h140v96Z" fill="#b9a68b"/><path d="M1026 118l80-56 80 56" fill="#7d4c41"/><rect x="1090" y="160" width="32" height="50" rx="3" fill="#6f5a49"/><rect x="1052" y="134" width="24" height="22" rx="2" fill="#f4e7c4"/>
+              <circle cx="420" cy="150" r="38" fill="#8fae7d"/><circle cx="452" cy="170" r="28" fill="#7c9d6c"/><rect x="430" y="170" width="8" height="42" fill="#7a6250"/>
+              <circle cx="790" cy="156" r="30" fill="#8fae7d"/><rect x="786" y="172" width="8" height="40" fill="#7a6250"/>
+            </g>
+            <path d="M0 208h1200v14H0z" fill="#d8d2c3"/>
+            <path d="M0 222h1200v78H0z" fill="#4c5652"/>
+            <path d="M0 258h1200" stroke="#e9e3d3" stroke-width="3" stroke-dasharray="34 26" opacity=".6"/>
+          </svg>
+          <div class="curb" id="curb"></div>
+          <div class="art-caption"><span class="caption-rule"></span><span id="scene-caption">ZOEK EEN ADRES OM TE BEGINNEN</span></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-heading">
+            <div>
+              <p class="card-eyebrow" id="week-eyebrow">DEZE WEEK</p>
+              <h2 id="hero-title">Nog geen adres gekozen</h2>
+            </div>
+            <div class="week-toggle" role="tablist" aria-label="Week kiezen">
+              <button type="button" role="tab" class="is-active" aria-selected="true" data-week="0">Deze week</button>
+              <button type="button" role="tab" aria-selected="false" data-week="1">Volgende week</button>
+            </div>
+          </div>
+          <div class="week-days" id="week-days"></div>
+          <div class="hero-foot">
+            <span class="address-line" id="address-line">—</span>
+            <span class="api-state" id="api-state"><span class="api-dot"></span><span>Wacht op adres</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="insight-grid">
+        <article class="insight-card bins-card reveal">
+          <div class="section-heading">
+            <div><p class="card-eyebrow">PER CONTAINER</p><h2>Wanneer is welke kliko aan de beurt?</h2></div>
+          </div>
+          <div class="bin-list" id="bin-list"><p class="empty-copy">Nog geen gegevens.</p></div>
+        </article>
+        <article class="insight-card note-card reveal">
+          <p class="card-eyebrow">EERSTVOLGENDE</p>
+          <h2 id="next-title">—</h2>
+          <p class="next-copy" id="next-copy">Kies een adres en we vertellen je wat je straks aan de straat zet.</p>
+          <div class="note-rule"></div>
+          <p class="next-label">TIP</p>
+          <p class="next-tip" id="next-tip">Zet je kliko de avond van tevoren of vóór 7:30 uur aan de weg, met de handgreep naar de straat.</p>
+        </article>
+      </section>
+
+      <section class="upcoming-section reveal">
+        <div class="section-heading">
+          <div><p class="card-eyebrow">VOORUITBLIK</p><h2>De komende weken</h2></div>
+          <span class="source-note" id="source-note"></span>
+        </div>
+        <div class="upcoming" id="upcoming"><p class="empty-copy">Nog geen gegevens.</p></div>
+      </section>
+
+      <footer class="footer">
+        Ophaaldata via <a href="https://www.mijnafvalwijzer.nl" target="_blank" rel="noopener">mijnafvalwijzer.nl</a> en Burgerportaal (o.a. <a href="https://www.afvalthuis.nl" target="_blank" rel="noopener">AfvalThuis</a>) · adressen via <a href="https://www.pdok.nl" target="_blank" rel="noopener">PDOK</a>. Controleer bij twijfel altijd de site van je gemeente.
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
