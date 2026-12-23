@@ -193,7 +193,10 @@ h1 span { color: #80917f; }
 .next-copy { position: relative; z-index: 1; margin: 8px 0 17px; color: #d0d5c9; font-size: 12px; line-height: 1.65; }
 .note-rule { height: 1px; background: #ffffff24; }
 .next-label { margin: 16px 0 4px; color: #c7cdbc; font-size: 9px; letter-spacing: 1px; font-weight: 700; }
-.next-tip { margin: 0; color: #f5e8ce; font: 500 13px/1.55 "Manrope", sans-serif; }
+/* Vaste minimumhoogte: de pagina verspringt niet als een kortere of langere tip verschijnt */
+.tip-block { transition: opacity .25s; }
+.tip-block.is-changing { opacity: 0; }
+.next-tip { margin: 0; min-height: 6.2em; color: #f5e8ce; font: 500 13px/1.55 "Manrope", sans-serif; }
 
 /* Vooruitblik */
 .upcoming-section { margin-top: 21px; padding: 25px 26px 22px; border: 1px solid #eeece4; border-radius: 15px; background: var(--card); }
