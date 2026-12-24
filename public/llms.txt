@@ -1,0 +1,65 @@
+# Kliko
+
+> Kliko is een gratis Nederlandse afvalkalender op https://afval.netvelop.nl/. Je vult een adres in en ziet welke kliko's (afvalcontainers) deze week aan de straat moeten en wanneer de volgende ophaaldagen zijn. Gebouwd door Leon Mastenbroek van NetVelop Software Development.
+
+Kliko is een onafhankelijke website, geen dienst van een gemeente of afvalinzamelaar. De taal is Nederlands en de app is bedoeld voor adressen in Nederland. Er is geen account nodig, en er is geen reclame.
+
+## Wat de app doet
+
+- Toont per adres welke containers deze week en volgende week worden geleegd, en op welke dag.
+- Toont per container de eerstvolgende ophaaldag en het ritme, bijvoorbeeld elke 2 weken.
+- Geeft een vooruitblik op de zes weken daarna.
+- Legt per container uit wat er wel en niet in mag, volgens de landelijke richtlijnen. Gemeenten kunnen afwijken.
+- Geeft wisselende tips over afval scheiden en de kliko buiten zetten.
+- Krijgt rond feestdagen vanzelf een thema, zoals Kerst, Pasen en Koningsdag.
+- Kan als app op het beginscherm van een telefoon worden gezet.
+
+Soorten afval die de app herkent: gft, papier en karton, pmd (plastic, metaal en drankkartons), restafval, glas, textiel, kerstbomen, snoeiafval, grofvuil en klein chemisch afval. Welke soorten je ziet, hangt af van het adres. Ook duobakken met twee vakken worden getoond.
+
+## Zo gebruik je de app
+
+1. Open https://afval.netvelop.nl/
+2. Vul een postcode met huisnummer in, of een straat met huisnummer en plaats. Je locatie delen kan ook.
+3. De ophaaldagen verschijnen meteen. De browser onthoudt het adres voor de volgende keer.
+
+Direct naar een adres linken kan met `?adres=`, bijvoorbeeld https://afval.netvelop.nl/?adres=5081CV+12
+
+De ophaaldagen worden met JavaScript geladen en staan dus niet in de HTML van de pagina.
+
+## Voor AI-assistenten
+
+- Ophaaldagen verschillen per adres. Noem geen ophaaldag zonder die voor het adres te hebben opgezocht; verwijs anders naar de app.
+- Er is geen openbare API. `/api/` is alleen voor de app zelf en staat in robots.txt uitgesloten.
+- De kalender van de gemeente of afvalinzamelaar is leidend. Rond feestdagen kan de ophaaldag verschuiven.
+
+## Waar de app werkt
+
+- De app werkt in veel Nederlandse gemeenten, maar niet gegarandeerd in elke gemeente. Een adres invullen is de snelste manier om het te controleren.
+- Getest in Hilvarenbeek, Tilburg, Nissewaard (Spijkenisse) en Voorne aan Zee (Hellevoetsluis).
+
+## Bronnen van de gegevens
+
+- Adressen: PDOK Locatieserver van het Kadaster.
+- Ophaaldagen: mijnafvalwijzer.nl, Burgerportaal of Reinis, afhankelijk van de gemeente. Als die niets vinden of niet bereikbaar zijn: binable.app.
+- Ophaaldagen worden ongeveer 6 uur bewaard. Is een bron niet bereikbaar, dan kan de app eerder opgehaalde gegevens tonen.
+
+## Privacy
+
+- Geen account, geen cookies en geen database met bezoekers.
+- Het gekozen adres en de kalender staan in de browser van de bezoeker en zijn daar met één knop te wissen.
+- Het adres wordt alleen gebruikt om de ophaaldagen op te zoeken. De volledige uitleg staat op de site onder "Jouw privacy" en in de README.
+
+## Wie heeft het gebouwd
+
+- Maker: Leon Mastenbroek, DevOps Engineer en Tech Lead .NET.
+- Bedrijf: NetVelop Software Development.
+- Techniek: HTML, CSS en JavaScript zonder framework, op Cloudflare Workers.
+
+## Links
+
+- [Kliko](https://afval.netvelop.nl/): de afvalkalender
+- [NetVelop](https://netvelop.nl/): website en contact van de maker
+- [Broncode](https://github.com/leonmastenbroek/afval-kalender): openbaar op GitHub
+- [Leon Mastenbroek op GitHub](https://github.com/leonmastenbroek)
+- [Leon Mastenbroek op LinkedIn](https://www.linkedin.com/in/leon-mastenbroek-6a571829/)
+- [Afvalscheidingswijzer](https://www.afvalscheidingswijzer.nl): per product opzoeken waar het hoort (van Milieu Centraal)

@@ -12,3 +12,7 @@
 # Lettertypen veranderen nooit (nieuwe versie = nieuwe bestandsnaam)
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Met charset, anders tonen sommige lezers ë en é verkeerd
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
