@@ -1,0 +1,12 @@
+# Wekelijkse updates van de npm-dependencies (nu alleen wrangler).
+# Alle opties: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/" # package.json en package-lock.json
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Amsterdam"
