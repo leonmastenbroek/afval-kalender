@@ -634,13 +634,13 @@ function renderWeek() {
     els.heroTitle.textContent = `${isThisWeek ? "Deze week" : "Volgende week"}: ${joinNames(types.map((t) => t.info.name))}`;
   }
 
-  // Kliko's aan de stoeprand (klikbaar: Arthur en Annabel halen ze om en om op)
+  // Kliko's aan de stoeprand (klikbaar: Arthur, Annabel en Sabine halen ze om de beurt op)
   cancelPickup();
   if (types.length) {
     els.curb.innerHTML = types
       .map((pickup, index) => {
         const done = pickup.day < now && !weekPickups.some((p) => p.info.key === pickup.info.key && p.day >= now);
-        return `<button type="button" class="curb-bin${done ? " is-done" : ""}" style="--i:${index}" data-name="${escapeHtml(pickup.info.name)}" aria-label="Laat Arthur of Annabel de ${escapeHtml(pickup.info.name)}-kliko ophalen">
+        return `<button type="button" class="curb-bin${done ? " is-done" : ""}" style="--i:${index}" data-name="${escapeHtml(pickup.info.name)}" aria-label="Laat Arthur, Annabel of Sabine de ${escapeHtml(pickup.info.name)}-kliko ophalen">
           ${binSvg(pickup.info, { open: done, dressed: true })}
           <span class="curb-label">${escapeHtml(pickup.info.name)}</span>
         </button>`;
@@ -813,11 +813,12 @@ function renderUpcoming() {
   }).join("");
 }
 
-/* ---------- Arthur en Annabel: halen om en om een aangeklikte kliko op ---------- */
+/* ---------- Arthur, Annabel en Sabine: halen om de beurt een aangeklikte kliko op ---------- */
 
 const COLLECTORS = [
   { id: "arthur", name: "Arthur", src: "aj-afvalman.svg" },
   { id: "annabel", name: "Annabel", src: "dochter-personage.svg" },
+  { id: "sabine", name: "Sabine", src: "vrouw-personage.svg" },
 ];
 const COLLECTOR_KEY = "kliko-collector";
 const pickupState = { busy: false, animations: [], timers: [], bin: null };
@@ -827,7 +828,8 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function readCollectorTurn() {
   try {
-    return localStorage.getItem(COLLECTOR_KEY) === "annabel" ? 1 : 0;
+    const saved = localStorage.getItem(COLLECTOR_KEY);
+    return Math.max(0, COLLECTORS.findIndex(({ id }) => id === saved));
   } catch {
     return 0;
   }
@@ -840,7 +842,7 @@ function takeTurn() {
   try {
     localStorage.setItem(COLLECTOR_KEY, COLLECTORS[collectorTurn].id);
   } catch {
-    // Geen opslag beschikbaar: dan alleen om en om binnen dit bezoek.
+    // Geen opslag beschikbaar: dan alleen om de beurt binnen dit bezoek.
   }
   return collector;
 }
@@ -906,7 +908,7 @@ async function pickupBin(bin) {
     const binBox = bin.querySelector("svg").getBoundingClientRect();
     const binLeft = binBox.left - art.left;
 
-    // Het kind is een stuk groter dan de kliko; de rechterhand (≈ 95% van de breedte) pakt de linkerrand.
+    // Het personage is een stuk groter dan de kliko; de rechterhand (≈ 95% van de breedte) pakt de linkerrand.
     // Gerekend vanaf de breedte: de hoogte van de kliko verschilt met en zonder feesthoedje.
     const height = binBox.width * (80 / 60) * 1.75;
     const width = height * (320 / 420);

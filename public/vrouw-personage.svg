@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="420" viewBox="0 0 320 420" role="img" aria-labelledby="vrouw-title vrouw-desc">
+<title id="vrouw-title">Vrouw met donkerbruin haar en witte blouse</title>
+<desc id="vrouw-desc">Vrijstaand vectorpersonage met afzonderlijk beweegbare ledematen, ogen en hoofd. Draaipunten zijn aangegeven met data-pivot in viewBox-coördinaten.</desc>
+<defs>
+ <linearGradient id="vrouw-skin" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#ffcfad"/><stop offset="1" stop-color="#f3ac86"/></linearGradient>
+</defs>
+<g id="vrouw-character" stroke-linecap="round" stroke-linejoin="round">
+ <g id="vrouw-leg-left" data-pivot="139 269">
+  <path d="M117 256 Q139 251 158 263 L153 304 L148 340 Q136 346 120 340 L114 293Z" fill="#45434a" stroke="#302e34" stroke-width="3"/>
+  <path d="M121 271 L126 326" fill="none" stroke="#58555d" stroke-width="3"/>
+  <g id="vrouw-shin-left" data-pivot="134 338">
+   <path d="M120 335 Q134 341 149 335 L145 382 Q133 387 119 382Z" fill="#45434a" stroke="#302e34" stroke-width="3"/>
+   <path d="M125 344 L125 373" stroke="#58555d" stroke-width="3"/>
+   <g id="vrouw-shoe-left" data-pivot="132 381">
+    <path d="M121 379 L144 379 L145 390 L117 392Z" fill="url(#vrouw-skin)" stroke="#b67d60" stroke-width="2"/>
+    <path d="M118 385 Q130 397 145 385 L149 398 Q149 406 139 407 H100 Q91 405 95 398 Q101 391 118 385Z" fill="#50484a" stroke="#332e32" stroke-width="3"/>
+    <path d="M96 400 Q122 408 149 399 L148 405 Q147 410 136 410 H101 Q94 409 96 400Z" fill="#f5ebdc" stroke="#332e32" stroke-width="2"/>
+   </g>
+  </g>
+ </g>
+ <g id="vrouw-leg-right" data-pivot="181 269">
+  <path d="M162 263 Q181 251 203 256 L206 293 L200 340 Q184 346 172 340 L167 304Z" fill="#45434a" stroke="#302e34" stroke-width="3"/>
+  <path d="M195 271 L190 326" fill="none" stroke="#58555d" stroke-width="3"/>
+  <g id="vrouw-shin-right" data-pivot="186 338">
+   <path d="M171 335 Q186 341 200 335 L201 382 Q187 387 175 382Z" fill="#45434a" stroke="#302e34" stroke-width="3"/>
+   <path d="M194 344 L195 373" stroke="#58555d" stroke-width="3"/>
+   <g id="vrouw-shoe-right" data-pivot="188 381">
+    <path d="M176 379 L199 379 L203 392 L175 390Z" fill="url(#vrouw-skin)" stroke="#b67d60" stroke-width="2"/>
+    <path d="M175 385 Q190 397 202 385 Q219 391 225 398 Q229 405 220 407 H181 Q171 406 171 398Z" fill="#50484a" stroke="#332e32" stroke-width="3"/>
+    <path d="M171 399 Q198 408 224 400 Q226 409 219 410 H184 Q173 410 172 405Z" fill="#f5ebdc" stroke="#332e32" stroke-width="2"/>
+   </g>
+  </g>
+ </g>
+ <g id="vrouw-hair-back" data-pivot="160 143">
+  <path d="M103 57 Q97 83 92 114 Q85 143 98 169 Q112 180 130 170 L190 170 Q219 183 228 162 Q220 147 226 123 Q235 89 218 55Z" fill="#463229" stroke="#33241e" stroke-width="3"/>
+  <path d="M105 95 Q92 140 116 163 M210 94 Q226 133 207 160" fill="none" stroke="#6e4c39" stroke-width="5"/>
+ </g>
+ <g id="vrouw-neck"><path d="M142 125 L178 125 L179 151 L160 176 L140 151Z" fill="url(#vrouw-skin)" stroke="#b77f63" stroke-width="2.5"/></g>
+ <g id="vrouw-arm-left" data-pivot="107 161">
+  <path d="M110 147 Q93 143 84 163 Q75 183 72 202 Q83 214 99 211 L111 180 L125 160Z" fill="#f7f2e9" stroke="#958a7d" stroke-width="3"/>
+  <path d="M100 153 Q88 165 87 181 M107 158 Q96 172 96 190 M80 197 Q92 192 98 180" fill="none" stroke="#c5baac" stroke-width="2.7"/>
+  <g id="vrouw-forearm-left" data-pivot="85 211">
+   <path d="M73 205 L98 210 Q94 228 82 250 L65 245 Q67 229 73 205Z" fill="url(#vrouw-skin)" stroke="#b77f63" stroke-width="2.8"/>
+   <path d="M73 199 Q86 197 102 208 L97 220 Q82 210 68 212 Q64 205 73 199Z" fill="#f7f2e9" stroke="#958a7d" stroke-width="2.8"/>
+   <path d="M72 205 Q83 203 93 211" fill="none" stroke="#c5baac" stroke-width="2.5"/>
+   <g id="vrouw-hand-left" data-pivot="74 247">
+    <path d="M65 241 Q74 242 83 249 L82 261 Q85 272 78 277 L74 275 Q71 281 66 277 Q61 281 57 275 Q51 274 52 266 Q53 256 65 241Z" fill="url(#vrouw-skin)" stroke="#b77f63" stroke-width="2.4"/>
+    <path d="M76 262 Q74 266 74 273 M59 265 L59 273 M66 267 L66 276" fill="none" stroke="#c78b6e" stroke-width="1.7"/>
+   </g>
+  </g>
+ </g>
+ <g id="vrouw-arm-right" data-pivot="213 161">
+  <path d="M210 147 Q227 143 236 163 Q245 183 248 202 Q237 214 221 211 L209 180 L195 160Z" fill="#f7f2e9" stroke="#958a7d" stroke-width="3"/>
+  <path d="M220 153 Q232 165 233 181 M213 158 Q224 172 224 190 M240 197 Q228 192 222 180" fill="none" stroke="#c5baac" stroke-width="2.7"/>
+  <g id="vrouw-forearm-right" data-pivot="235 211">
+   <path d="M247 205 L222 210 Q226 228 238 250 L255 245 Q253 229 247 205Z" fill="url(#vrouw-skin)" stroke="#b77f63" stroke-width="2.8"/>
+   <path d="M247 199 Q234 197 218 208 L223 220 Q238 210 252 212 Q256 205 247 199Z" fill="#f7f2e9" stroke="#958a7d" stroke-width="2.8"/>
+   <path d="M248 205 Q237 203 227 211" fill="none" stroke="#c5baac" stroke-width="2.5"/>
+   <g id="vrouw-hand-right" data-pivot="246 247">
+    <path d="M255 241 Q246 242 237 249 L238 261 Q235 272 242 277 L246 275 Q249 281 254 277 Q259 281 263 275 Q269 274 268 266 Q267 256 255 241Z" fill="url(#vrouw-skin)" stroke="#b77f63" stroke-width="2.4"/>
+    <path d="M244 262 Q246 266 246 273 M261 265 L261 273 M254 267 L254 276" fill="none" stroke="#c78b6e" stroke-width="1.7"/>
+   </g>
+  </g>
+ </g>
+ <g id="vrouw-body">
+  <path d="M111 148 Q126 143 141 140 L160 171 L179 140 Q194 143 209 148 Q218 161 215 188 L213 218 Q214 243 224 260 Q226 270 214 274 Q190 287 160 284 Q130 287 106 274 Q94 270 96 260 Q106 243 107 218 L105 188 Q102 161 111 148Z" fill="#f7f2e9" stroke="#958a7d" stroke-width="3"/>
+  <path d="M141 137 Q128 142 127 158 L128 169 Q134 174 146 157 L160 176 L154 156Z M179 137 Q192 142 193 158 L192 169 Q186 174 174 157 L160 176 L166 156Z" fill="#fffaf2" stroke="#958a7d" stroke-width="2.7"/>
+  <path d="M160 177 L158 281 M171 178 L171 281 M117 169 Q112 190 116 204 M119 222 Q119 245 106 260 M202 222 Q202 245 214 260" fill="none" stroke="#c5baac" stroke-width="2.5"/>
+  <g fill="#f9f5ed" stroke="#b8ad9f" stroke-width="1.6"><circle cx="164" cy="187" r="3"/><circle cx="164" cy="208" r="3"/><circle cx="164" cy="229" r="3"/><circle cx="164" cy="250" r="3"/><circle cx="164" cy="270" r="3"/></g>
+ </g>
+ <g id="vrouw-head" data-pivot="160 143">
+  <path d="M108 82 Q96 77 96 91 Q97 104 110 107 L116 96Z M212 82 Q224 77 224 91 Q223 104 210 107 L204 96Z" fill="url(#vrouw-skin)" stroke="#b77f63" stroke-width="2.5"/>
+  <path d="M109 54 Q112 26 159 25 Q203 26 212 54 L211 91 Q207 116 191 132 Q176 147 160 148 Q144 147 129 132 Q113 116 109 91Z" fill="url(#vrouw-skin)" stroke="#b77f63" stroke-width="2.8"/>
+  <ellipse cx="127" cy="103" rx="11" ry="7" fill="#eea38a" opacity=".55"/><ellipse cx="193" cy="103" rx="11" ry="7" fill="#eea38a" opacity=".55"/>
+  <g id="vrouw-brows" fill="none" stroke="#604333" stroke-width="3.4"><path d="M117 76 Q128 69 141 74"/><path d="M179 74 Q192 69 203 76"/></g>
+  <g id="vrouw-eyes">
+   <g id="vrouw-eye-left" data-pivot="131 88"><path d="M117 88 Q129 75 143 88 Q130 100 117 88Z" fill="#fff8ed"/><ellipse cx="131" cy="87" rx="7.6" ry="8.5" fill="#6b9299"/><ellipse cx="131" cy="87" rx="4.7" ry="5.5" fill="#303b43"/><circle cx="133" cy="84" r="2" fill="#fff"/><path d="M117 88 Q129 75 143 88 M117 86 L114 83" fill="none" stroke="#62463b" stroke-width="2.5"/></g>
+   <g id="vrouw-eye-right" data-pivot="189 88"><path d="M177 88 Q191 75 203 88 Q190 100 177 88Z" fill="#fff8ed"/><ellipse cx="189" cy="87" rx="7.6" ry="8.5" fill="#6b9299"/><ellipse cx="189" cy="87" rx="4.7" ry="5.5" fill="#303b43"/><circle cx="191" cy="84" r="2" fill="#fff"/><path d="M177 88 Q191 75 203 88 M203 86 L206 83" fill="none" stroke="#62463b" stroke-width="2.5"/></g>
+  </g>
+  <path d="M157 92 Q151 104 156 107 Q160 109 165 107" fill="none" stroke="#bf876c" stroke-width="2.6"/>
+  <g id="vrouw-mouth"><path d="M140 119 Q151 115 160 118 Q170 115 181 119 Q171 132 160 132 Q150 132 140 119Z" fill="#c87f73"/><path d="M138 119 Q160 129 182 118" fill="none" stroke="#98594e" stroke-width="2.6"/></g>
+  <g id="vrouw-hair-front">
+   <path d="M109 95 Q96 82 98 62 Q88 47 102 32 Q106 17 124 17 Q137 3 157 12 Q175 0 187 15 Q205 10 216 29 Q230 39 224 59 Q237 70 223 85 L213 96 Q215 69 202 53 Q191 39 178 39 Q158 54 136 47 Q121 47 116 66 Q111 79 109 95Z" fill="#50372a" stroke="#33241e" stroke-width="3"/>
+   <path d="M102 57 Q105 25 139 22 Q164 21 176 38 Q156 30 134 37 Q119 43 112 57 M165 17 Q189 12 209 34 Q218 43 220 58 M104 68 Q100 51 115 39" fill="none" stroke="#785441" stroke-width="5"/>
+   <path d="M116 29 Q137 14 158 20 M180 23 Q198 23 209 38" fill="none" stroke="#98715a" stroke-width="3.3"/>
+   <path d="M213 72 Q230 99 216 135 Q210 153 197 171 Q185 191 196 207 Q181 202 181 187 Q172 177 186 155 Q202 131 203 110 Q211 96 213 72Z" fill="#50372a" stroke="#33241e" stroke-width="2.5"/>
+   <path d="M215 91 Q218 124 198 153 Q184 176 188 193" fill="none" stroke="#785441" stroke-width="4"/>
+  </g>
+ </g>
+</g>
+</svg>

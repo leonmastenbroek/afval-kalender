@@ -9,7 +9,7 @@ Een Nederlandstalige, responsieve app die laat zien **welke kliko's er deze week
 - elke 10 seconden een andere tip, passend bij de bakken van de eerstvolgende ophaaldag en het seizoen;
 - een vooruitblik op de zes weken daarna.
 
-Tik op een kliko in het straatbeeld: Arthur of Annabel loopt het beeld in en rijdt de kliko weg. Ze doen dat om en om. Een paar seconden later rolt de kliko terug.
+Tik op een kliko in het straatbeeld: Arthur, Annabel of Sabine loopt het beeld in en rijdt de kliko weg. Ze doen dat om de beurt. Een paar seconden later rolt de kliko terug.
 
 Rond feestdagen krijgt de app vanzelf een thema, met andere kleuren, een versierd straatbeeld, een groet en vaak een hoedje op de kliko's: Oud en Nieuw, Valentijnsdag, carnaval, Pasen, Koningsdag, Dodenherdenking (ingetogen), Bevrijdingsdag, Moederdag, Hemelvaart, Pinksteren, Vaderdag, Dierendag, Halloween, Sint-Maarten, Sinterklaas en Kerst. Een thema bekijken buiten het seizoen kan met `?thema=kerst` achter het adres (de namen staan in `public/themes.js`), en `?thema=geen` zet het uit.
 
@@ -19,7 +19,7 @@ Het gekozen adres en de opgehaalde kalender worden in de browser onthouden (loca
 
 ## Privacy
 
-**Wij houden geen gegevens over bezoekers bij, maar je adres komt wel tijdelijk langs onze server.** Er zijn geen accounts, geen database, geen cookies en geen trackers. Je gekozen adres, de kalender en wie er de volgende kliko ophaalt (Arthur of Annabel) worden blijvend alleen in je eigen browser opgeslagen (localStorage). Je wist ze met de knop "Wis mijn gegevens" onder "Jouw privacy" onderaan de app.
+**Wij houden geen gegevens over bezoekers bij, maar je adres komt wel tijdelijk langs onze server.** Er zijn geen accounts, geen database, geen cookies en geen trackers. Je gekozen adres, de kalender en wie er de volgende kliko ophaalt (Arthur, Annabel of Sabine) worden blijvend alleen in je eigen browser opgeslagen (localStorage). Je wist ze met de knop "Wis mijn gegevens" onder "Jouw privacy" onderaan de app.
 
 Om de kalender op te halen is je adres wel even nodig. Dit gebeurt er dan mee, en dit blijft er tijdelijk bij Cloudflare (onze hosting) staan:
 
