@@ -634,13 +634,13 @@ function renderWeek() {
     els.heroTitle.textContent = `${isThisWeek ? "Deze week" : "Volgende week"}: ${joinNames(types.map((t) => t.info.name))}`;
   }
 
-  // Kliko's aan de stoeprand (klikbaar: Arthur, Annabel en Sabine halen ze om de beurt op)
+  // Kliko's aan de stoeprand (klikbaar: Arthur, Annabel, Sabine en Leon halen ze om de beurt op)
   cancelPickup();
   if (types.length) {
     els.curb.innerHTML = types
       .map((pickup, index) => {
         const done = pickup.day < now && !weekPickups.some((p) => p.info.key === pickup.info.key && p.day >= now);
-        return `<button type="button" class="curb-bin${done ? " is-done" : ""}" style="--i:${index}" data-name="${escapeHtml(pickup.info.name)}" aria-label="Laat Arthur, Annabel of Sabine de ${escapeHtml(pickup.info.name)}-kliko ophalen">
+        return `<button type="button" class="curb-bin${done ? " is-done" : ""}" style="--i:${index}" data-name="${escapeHtml(pickup.info.name)}" aria-label="Laat Arthur, Annabel, Sabine of Leon de ${escapeHtml(pickup.info.name)}-kliko ophalen">
           ${binSvg(pickup.info, { open: done, dressed: true })}
           <span class="curb-label">${escapeHtml(pickup.info.name)}</span>
         </button>`;
@@ -813,12 +813,13 @@ function renderUpcoming() {
   }).join("");
 }
 
-/* ---------- Arthur, Annabel en Sabine: halen om de beurt een aangeklikte kliko op ---------- */
+/* ---------- Arthur, Annabel, Sabine en Leon: halen om de beurt een aangeklikte kliko op ---------- */
 
 const COLLECTORS = [
   { id: "arthur", name: "Arthur", src: "aj-afvalman.svg" },
   { id: "annabel", name: "Annabel", src: "dochter-personage.svg" },
   { id: "sabine", name: "Sabine", src: "vrouw-personage.svg" },
+  { id: "leon", name: "Leon", src: "papa-personage.svg" },
 ];
 const COLLECTOR_KEY = "kliko-collector";
 const pickupState = { busy: false, animations: [], timers: [], bin: null };

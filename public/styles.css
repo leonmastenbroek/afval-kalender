@@ -108,7 +108,7 @@ h1 span { color: var(--accent); }
 .curb-bin.is-taken .curb-label { opacity: 0; }
 .curb-bin.is-away { opacity: 0; transition: opacity .3s ease; }
 
-/* Arthur, Annabel en Sabine (draaipunten komen uit data-pivot, zie collectorLayer in app.js) */
+/* Arthur, Annabel, Sabine en Leon (draaipunten komen uit data-pivot, zie collectorLayer in app.js) */
 /* De padding (met even grote negatieve marge) geeft uitgestoken handen ruimte: Safari kapt een element met filter af op zijn eigen kader. */
 .collector { position: absolute; z-index: 2; left: 0; bottom: 0; box-sizing: content-box; padding: 40px; margin: -40px; display: none; pointer-events: none; filter: drop-shadow(0 6px 6px #1d2a2633); }
 .collector.is-visible { display: block; }
@@ -124,8 +124,8 @@ h1 span { color: var(--accent); }
 .collector.is-walking [id$="-arm-left"] { animation: collector-swing .52s ease-in-out infinite alternate-reverse; }
 .collector.is-walking:not(.is-pulling) [id$="-arm-right"] { animation: collector-swing .52s ease-in-out infinite alternate; }
 .collector.is-pulling [id$="-arm-right"] { transform: rotate(-52deg); }
-/* Sabine heeft hogere schouders: arm iets lager, anders zweeft haar hand boven de kliko */
-.collector.is-pulling #vrouw-arm-right { transform: rotate(-39deg); }
+/* Sabine en Leon hebben hogere schouders: arm iets lager, anders zweeft hun hand boven de kliko */
+.collector.is-pulling :is(#vrouw-arm-right, #papa-arm-right) { transform: rotate(-39deg); }
 .collector.is-pulling [id$="-forearm-right"] { transform: rotate(-14deg); }
 .collector.is-pulling [id$="-head"] { transform: rotate(6deg); }
 .curb-bin svg { width: clamp(46px, 7vw, 74px); max-width: 100%; height: auto; filter: drop-shadow(0 6px 6px #1d2a2633); }
